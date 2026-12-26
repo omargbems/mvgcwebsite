@@ -25,5 +25,5 @@ const CONFIG = {
   countMembers: false,                    // true = also add app members (needs the public_member_count SQL)
   // Registration page
   appUrl: 'https://mvgctemiosese.netlify.app',   // "Get the app" button; '' hides it
-  registrationClosesText: 'Registration closes December 18.',   // '' hides the line
+  registrationClosesText: '',   // '' hides the line
 };
