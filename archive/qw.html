@@ -1,0 +1,1677 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#F6F1E8">
+<title>Mountain of Victory Gospel Church | New Wine Youth Congress 2026</title>
+<meta name="description" content="New Wine, Youth Congress 2026. 72 hours with God, December 26 to 28, at the Church Auditorium. Register, join the community and get the app.">
+
+<!-- What people see when this page is shared on WhatsApp -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="New Wine: Youth Congress 2026">
+<meta property="og:description" content="72 hours with God, December 26 to 28, at the Church Auditorium. Register now.">
+<meta property="og:image" content="https://mvgctemiosese.netlify.app/new-wine-flyer.jpg">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300..600&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --ivory: #F6F1E8;     /* the flyer's paper */
+    --paper: #FFFCF7;     /* cards */
+    --sand: #EBE2D3;      /* the celebrations band */
+    --ink: #1C1414;       /* warm black, like the flyer's type */
+    --muted: #5C4E4E;
+    --line: rgba(28, 20, 20, .18);
+    --wine: #8C0E1E;      /* the colour in the glass: actions and numerals */
+    --wine-hover: #A8132A;
+    --claret: #4A0A12;    /* the footer */
+    --font: "Jost", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html { scroll-padding-top: 72px; scroll-behavior: smooth; }
+  body { margin: 0; background: var(--ivory); color: var(--ink); font-family: var(--font);
+         font-size: 1.08rem; line-height: 1.55; }
+  a { color: inherit; }
+  :is(a, button, summary):focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding-left: 16px; padding-right: 16px; }
+  .skip { position: absolute; left: -999px; top: 8px; background: var(--wine); color: var(--ivory);
+          padding: 8px 12px; border-radius: 6px; z-index: 30; }
+  .skip:focus { left: 8px; }
+
+  /* ---------- Top bar ---------- */
+  .top { position: sticky; top: 0; z-index: 20; background: rgba(246, 241, 232, .94);
+         backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+  .bar { display: flex; align-items: center; gap: 20px; min-height: 60px; }
+  .brand { font-weight: 600; text-decoration: none; margin-right: auto; }
+  .brand .short { display: none; }
+  .links { display: none; gap: 22px; }
+  .links a { text-decoration: none; color: var(--muted); font-weight: 500; }
+  .links a:hover { color: var(--ink); }
+  @media (min-width: 720px) { .links { display: flex; } }
+  @media (max-width: 479px) { .brand .full { display: none; } .brand .short { display: inline; font-size: 1.2rem; } }
+
+  /* ---------- Buttons ---------- */
+  .btn { display: inline-block; padding: 13px 22px; font: inherit; font-weight: 600; text-align: center;
+         text-decoration: none; border-radius: 6px; cursor: pointer;
+         color: var(--ink); background: transparent; border: 1.5px solid var(--ink); }
+  .btn.primary { background: var(--wine); border-color: var(--wine); color: var(--ivory); }
+  .btn.small { padding: 9px 16px; }
+  .apk { margin-top: 28px; }
+  .apk h3 { margin: 0 0 12px; font-weight: 600; font-size: 1.25rem; }
+  .apk-grid { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); max-width: 720px; }
+  .apk-grid .btn { display: grid; gap: 2px; padding: 14px 18px; text-align: left; }
+  .apk-grid small { font-weight: 400; font-size: .85rem; opacity: .85; }
+  .btn:hover { background: rgba(28, 20, 20, .06); }
+  .btn.primary:hover { background: var(--wine-hover); border-color: var(--wine-hover); }
+
+  /* ---------- Hero ---------- */
+  .hero { display: grid; gap: 36px; padding-top: 36px; padding-bottom: 60px; align-items: center; }
+  @media (min-width: 860px) { .hero { grid-template-columns: 1.05fr .95fr; gap: 64px; padding-top: 56px; padding-bottom: 76px; } }
+  .hero h1 { font-weight: 300; text-transform: uppercase; letter-spacing: .02em; line-height: .95;
+             font-size: clamp(3.8rem, 21vw, 8.5rem); margin: 0 0 24px; }
+  /* Two thin rules frame the dates, as on the flyer */
+  .dates { margin: 0; padding: 14px 0; max-width: 30rem;
+           border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink); }
+  .dates strong { display: block; font-weight: 600; font-size: 1.2rem; letter-spacing: .02em; }
+  .dates span { display: block; color: var(--wine); font-weight: 600; }
+  .dates small { display: block; margin-top: 6px; color: var(--muted); font-size: .98rem; }
+  .lede { margin: 20px 0 0; max-width: 46ch; color: var(--muted); font-size: 1.1rem; }
+  .count { display: flex; gap: 24px; margin: 28px 0 0; }
+  .count b { display: block; font-weight: 300; line-height: 1; color: var(--wine);
+             font-size: clamp(2.4rem, 10vw, 3.8rem); font-variant-numeric: tabular-nums; }
+  .count span { color: var(--muted); font-size: .9rem; }
+  .count-note { margin: 28px 0 0; font-weight: 500; font-size: 1.5rem; color: var(--wine); }
+  .registered { margin: 18px 0 0; color: var(--muted); }
+  .registered b { font-weight: 600; font-size: 1.3rem; color: var(--wine); }
+  .cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
+  .flyer { margin: 0; }
+  .flyer img { display: block; width: 100%; height: auto; border-radius: 4px;
+               box-shadow: 0 0 0 1px var(--line), 0 24px 48px rgba(74, 10, 18, .18); }
+
+  /* ---------- Sections ---------- */
+  .block { padding: 64px 0; border-top: 1px solid var(--line); }
+  .block.tint { background: var(--sand); border-top: 0; }
+  .block h2 { font-weight: 300; letter-spacing: -0.01em; line-height: 1.1;
+              font-size: clamp(2rem, 6vw, 3rem); margin: 0 0 10px; }
+  .intro { margin: 0; max-width: 56ch; color: var(--muted); }
+
+  /* How to join: a real sequence, so numbered */
+  .steps { list-style: none; margin: 30px 0 0; padding: 0; counter-reset: step; }
+  .steps li { counter-increment: step; display: grid; grid-template-columns: 56px 1fr; column-gap: 16px;
+              padding: 22px 0; border-top: 1px solid var(--line); }
+  .steps li::before { content: counter(step); grid-row: span 3; font-weight: 300; font-size: 3.4rem;
+                      line-height: 1; color: var(--wine); }
+  .steps h3 { margin: 0; font-weight: 600; font-size: 1.25rem; }
+  .steps p { margin: 2px 0 0; color: var(--muted); max-width: 52ch; }
+  .steps .btn { justify-self: start; margin-top: 12px; }
+
+  /* Celebrations */
+  .cels { display: grid; gap: 20px; margin-top: 30px; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); }
+  .cel { background: var(--paper); border: 1px solid var(--line); border-radius: 10px; overflow: hidden;
+         display: grid; align-content: start; }
+  .cel-media { aspect-ratio: 4 / 3; display: grid; place-items: center; font-size: 3.2rem;
+               background: var(--sand); overflow: hidden; }
+  .cel-media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .cel-body { padding: 16px 18px 20px; }
+  .cel-body h3 { margin: 0 0 6px; font-weight: 600; font-size: 1.25rem; line-height: 1.2; }
+  .cel-tag { margin: 0 0 6px; color: var(--wine); font-weight: 600; font-size: .92rem; }
+  .cel-msg { margin: 0; color: var(--muted); display: -webkit-box; -webkit-line-clamp: 5; -webkit-box-orient: vertical;
+             overflow: hidden; white-space: pre-line; }
+  .read-more { margin: 6px 0 0; padding: 6px 0; background: none; border: 0; color: var(--wine); font: inherit;
+               font-weight: 600; text-decoration: underline; cursor: pointer; }
+  .cel-date { margin: 10px 0 0; font-size: .9rem; color: var(--muted); }
+  .cel.feature { grid-column: 1 / -1; }
+  @media (min-width: 760px) {
+    .cel.feature { grid-template-columns: 1.1fr 1fr; align-items: stretch; }
+    .cel.feature .cel-media { aspect-ratio: auto; min-height: 280px; }
+    .cel.feature .cel-body { padding: 28px; align-self: center; }
+    .cel.feature h3 { font-size: 1.75rem; }
+    .cel.feature .cel-msg { -webkit-line-clamp: 8; font-size: 1.08rem; }
+  }
+  /* Opened by "Read more": must beat the clamp rules above, including the larger featured card */
+  .cel .cel-msg.open, .cel.feature .cel-msg.open { display: block; -webkit-line-clamp: unset; overflow: visible; }
+  .note { color: var(--muted); margin: 28px 0 0; }
+
+  /* The New Wine declaration */
+  .declare { text-align: center; }
+  .declare .wrap { max-width: 640px; }
+  .dc-title { margin: 0; font-weight: 300; text-transform: uppercase; letter-spacing: .08em; font-size: clamp(1.7rem, 6vw, 2.4rem); color: var(--wine); }
+  .dc-lead, .dc-qual, .dc-contrast { margin: 0; }
+  .dc-lead { margin-top: 26px; font-weight: 300; line-height: 1.35; font-size: clamp(1.35rem, 4.6vw, 2rem); }
+  .dc-lead span, .dc-qual span, .dc-contrast span { display: block; }
+  .dc-qual { margin-top: 28px; line-height: 1.7; color: var(--muted); font-size: clamp(1.05rem, 3.6vw, 1.2rem); letter-spacing: .02em; }
+  .dc-contrast { margin-top: 28px; padding-top: 24px; border-top: 1px solid var(--line); line-height: 1.55; font-weight: 500; font-size: clamp(1.05rem, 3.6vw, 1.2rem); }
+  .dc-contrast span + span { margin-top: 8px; }
+  .dc-sign { margin: 30px 0 0; font-weight: 600; text-transform: uppercase; letter-spacing: .14em; font-size: .95rem; color: var(--wine); }
+
+  /* Ministers sliders */
+  .min-group { margin-top: 38px; }
+  .min-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .min-head h3 { margin: 0; font-weight: 600; font-size: 1.35rem; color: var(--wine); }
+  .min-nav { display: flex; gap: 8px; }
+  .min-nav button { width: 44px; height: 44px; border-radius: 50%; font-size: 1.3rem; line-height: 1; cursor: pointer;
+                    color: var(--ink); background: transparent; border: 1.5px solid var(--ink); }
+  .min-nav button:hover { border-color: var(--wine); color: var(--wine); }
+  .min-track { display: flex; gap: 16px; margin-top: 18px; padding-bottom: 8px; overflow-x: auto;
+               scroll-snap-type: x mandatory; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  .min-track::-webkit-scrollbar { display: none; }
+  .min-card { flex: 0 0 min(260px, 74vw); scroll-snap-align: start; background: var(--paper);
+              border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+  .min-photo { aspect-ratio: 4 / 5; display: grid; place-items: center; background: var(--sand); overflow: hidden; }
+  .min-photo img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
+  .min-badge { font-weight: 300; font-size: 3.6rem; color: var(--wine); letter-spacing: .02em; }
+  .min-body { padding: 14px 16px 18px; }
+  .min-tag { margin: 0 0 4px; color: var(--wine); font-weight: 600; font-size: .85rem; letter-spacing: .06em; text-transform: uppercase; }
+  .min-body h4 { margin: 0; font-weight: 600; font-size: 1.15rem; line-height: 1.25; }
+  .min-sub { margin: 4px 0 0; color: var(--muted); font-size: .95rem; }
+  .min-topic { margin: 10px 0 0; padding-top: 10px; border-top: 1px solid var(--line); font-size: .92rem; }
+  .min-topic span { display: block; color: var(--muted); }
+
+  /* App */
+  .feat { list-style: none; margin: 30px 0 0; padding: 0; display: grid; gap: 20px 40px;
+          grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+  .feat strong { display: block; font-weight: 600; font-size: 1.12rem; }
+  .feat span { color: var(--muted); }
+  .get { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+  details { margin-top: 22px; border-top: 1px solid var(--line); padding-top: 14px; max-width: 62ch; }
+  details + details { margin-top: 10px; }
+  summary { cursor: pointer; font-weight: 600; }
+  details p, details ol { color: var(--muted); margin: 10px 0 0; }
+  details ol { padding-left: 20px; }
+
+  /* Follow + contact */
+  .follow { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+  .phones { list-style: none; margin: 24px 0 0; padding: 0; display: grid; gap: 14px; max-width: 520px; }
+  .phones li { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 16px; padding-top: 14px;
+               border-top: 1px solid var(--line); }
+  .phones .num { font-weight: 500; font-size: 1.3rem; margin-right: auto; }
+  .venue { margin: 22px 0 0; }
+  footer { background: var(--claret); color: #EADFD2; padding: 32px 0 48px; font-size: .95rem; }
+  footer p { margin: 0 0 6px; }
+
+  /* Wishes under each celebration */
+  .wishes { margin-top: 18px; padding-top: 12px; border-top: 1px solid var(--line); max-width: none; }
+  .wishes summary { color: var(--wine); }
+  .wish-list { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 10px; max-height: 260px; overflow-y: auto; }
+  .wish strong { display: block; font-size: .98rem; }
+  .wish p { margin: 2px 0 0; color: var(--muted); }
+  .wish-form { display: grid; gap: 8px; margin-top: 14px; }
+  .wish-form input, .wish-form textarea { width: 100%; padding: 11px 12px; font: inherit; color: var(--ink);
+        background: #FFFFFF; border: 1.5px solid var(--line); border-radius: 6px; }
+  .wish-form textarea { resize: vertical; }
+  .wish-form .btn { justify-self: start; }
+  .wish-note { margin: 0; min-height: 1.2em; color: var(--wine); }
+  .wish-note.bad { color: #B3261E; }
+  .wish-hp { position: absolute; left: -9999px; }
+
+
+  /* ---------- Find your place ---------- */
+  .picker { display: grid; gap: 16px; margin-top: 26px; }
+  @media (min-width: 760px) { .picker { grid-template-columns: 1fr auto; align-items: end; } }
+  fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+  legend { padding: 0; margin-bottom: 8px; font-weight: 600; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip { padding: 10px 16px; font: inherit; font-weight: 500; color: var(--ink); background: var(--paper);
+          border: 1.5px solid var(--ink); border-radius: 999px; cursor: pointer; }
+  .chip[aria-pressed="true"] { background: var(--wine); border-color: var(--wine); color: var(--ivory); }
+  .sel { display: grid; gap: 6px; font-weight: 600; }
+  .sel select { font: inherit; font-weight: 400; padding: 11px 12px; min-width: 220px; color: var(--ink);
+                background: var(--paper); border: 1.5px solid var(--ink); border-radius: 6px; }
+  .sel select:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+  .for-you { margin-top: 24px; padding: 20px 22px; max-width: 62ch; background: var(--paper);
+             border: 1px solid var(--line); border-left: 4px solid var(--wine); border-radius: 8px; }
+  .for-you h3 { margin: 0 0 6px; font-weight: 600; font-size: 1.25rem; }
+  .for-you p { margin: 0; color: var(--muted); }
+  .for-you .cta { margin-top: 16px; }
+
+  /* ---------- This week, rhythm, notes, coming up ---------- */
+  .sub { margin: 44px 0 0; font-weight: 600; font-size: 1.25rem; }
+  .next { margin: 22px 0 0; padding: 12px 16px; background: var(--sand); border-radius: 8px; font-weight: 500; }
+  .next b { color: var(--wine); }
+  .week, .rhythm { list-style: none; margin: 22px 0 0; padding: 0; }
+  .prog { display: grid; grid-template-columns: 76px 1fr; gap: 4px 16px; padding: 18px 0; border-top: 1px solid var(--line); }
+  .prog-day b { display: block; font-weight: 300; font-size: 2.6rem; line-height: 1; color: var(--wine); }
+  .prog-day span { font-size: .85rem; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
+  .prog h3 { margin: 0; font-weight: 600; font-size: 1.2rem; }
+  .meta { margin: 2px 0 0; color: var(--muted); }
+  .acts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .tag { display: inline-block; margin-left: 8px; padding: 2px 9px; font-size: .8rem; font-weight: 600;
+         color: var(--wine); border: 1px solid var(--wine); border-radius: 999px; vertical-align: middle; }
+  .rhythm li { display: flex; flex-wrap: wrap; gap: 2px 16px; padding: 12px 0; border-top: 1px solid var(--line); }
+  .rhythm b { min-width: 7.5rem; font-weight: 600; }
+  .rhythm span { color: var(--muted); }
+  .notes { display: grid; gap: 20px; margin-top: 30px; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); }
+  .nt { display: grid; align-content: start; gap: 6px; padding: 20px 22px; background: var(--paper);
+        border: 1px solid var(--line); border-radius: 10px; }
+  .nt p { margin: 0; }
+  .nt .when { color: var(--wine); font-weight: 600; font-size: .92rem; }
+  .nt h3 { margin: 0; font-weight: 600; font-size: 1.25rem; line-height: 1.2; }
+  .nt .by, .nt .ref { color: var(--muted); }
+  .nt .sum { margin-top: 4px; }
+  .nt details { margin-top: 8px; padding-top: 10px; }
+  .nt ul { margin: 8px 0 0; padding-left: 20px; color: var(--muted); }
+  /* ---------- Gallery ---------- */
+  .gallery { display: grid; gap: 10px; margin-top: 28px; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+  .gallery > .note { grid-column: 1 / -1; }
+  .g-item { padding: 0; border: 0; border-radius: 8px; overflow: hidden; cursor: zoom-in; background: var(--sand); aspect-ratio: 1; }
+  .g-item img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  @media (prefers-reduced-motion: no-preference) {
+    .g-item img { transition: transform .25s ease; }
+    .g-item:hover img { transform: scale(1.04); }
+  }
+  .g-more { margin-top: 22px; }
+  .g-item { position: relative; }
+  .g-month { grid-column: 1 / -1; margin: 18px 0 0; font-weight: 600; font-size: 1.1rem; }
+  .g-month:first-child { margin-top: 0; }
+  .g-cap { position: absolute; inset: auto 0 0 0; padding: 18px 8px 6px; font-size: .72rem; line-height: 1.2; text-align: left;
+           color: #fff; background: linear-gradient(to top, rgba(20, 8, 12, .78), transparent);
+           white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .g-react { position: absolute; top: 6px; right: 6px; padding: 2px 8px; font-size: .78rem; font-weight: 600;
+             color: var(--ink); background: rgba(255, 255, 255, .92); border-radius: 999px; }
+  .lb-react { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+  .lb-r { padding: 8px 14px; font: inherit; font-size: 1.05rem; color: #fff; background: rgba(255, 255, 255, .14);
+          border: 1.5px solid rgba(255, 255, 255, .4); border-radius: 999px; cursor: pointer; }
+  .lb-r[aria-pressed="true"] { background: #fff; color: var(--ink); border-color: #fff; }
+  .g-share { margin: 22px 0 0; color: var(--muted); max-width: 62ch; }
+  .lb { width: min(96vw, 1000px); max-height: 94vh; padding: 0; border: 0; background: transparent; color: #fff; overflow: visible; }
+  .lb::backdrop { background: rgba(20, 8, 12, .88); }
+  .lb figure { margin: 0; display: grid; gap: 10px; justify-items: center; }
+  .lb img { max-width: 100%; max-height: 76vh; object-fit: contain; border-radius: 6px; }
+  .lb figcaption { max-width: 60ch; text-align: center; font-size: .95rem; }
+  .lb-x, .lb-nav { position: absolute; width: 44px; height: 44px; border: 0; border-radius: 50%; font-size: 1.6rem;
+                   line-height: 1; color: #fff; background: rgba(255, 255, 255, .2); cursor: pointer; }
+  .lb-x { top: -8px; right: -4px; }
+  .lb-nav { top: 38%; }
+  .lb-prev { left: 4px; }
+  .lb-next { right: 4px; }
+  .cel.up .cel-media { aspect-ratio: 4 / 5; }
+  .cel.up .cel-media img { object-fit: contain; }
+
+  /* ---------- How far will you travel? ---------- */
+  .journey { background: #4A0A12; color: #F6F1E8; padding: 72px 0; }
+  .journey .eyebrow { margin: 0 0 14px; letter-spacing: .14em; text-transform: uppercase; font-size: .85rem; font-weight: 500; color: #E6B8BE; }
+  .journey h2 { font-weight: 300; line-height: 1.02; font-size: clamp(2.4rem, 8vw, 4.6rem); margin: 0 0 18px; max-width: 16ch; }
+  .journey :is(a, button):focus-visible { outline-color: #F6F1E8; }
+  .jr-lede { margin: 0 0 30px; max-width: 52ch; color: #EADFD2; font-size: 1.15rem; }
+  .jr-trio { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+  .jr-trio article { padding: 20px 22px; border: 1px solid rgba(246, 241, 232, .28); border-radius: 10px; }
+  .jr-trio b { display: block; margin-bottom: 6px; font-weight: 600; font-size: 1.15rem; }
+  .jr-trio p { margin: 0 0 8px; color: #EADFD2; }
+  .jr-trio small { color: #E6B8BE; font-weight: 500; }
+  .jr-turn { margin: 32px 0 0; max-width: 52ch; font-size: 1.2rem; }
+  .jr-turn strong { font-weight: 600; }
+  .jr-ask { margin-top: 44px; padding-top: 32px; border-top: 1px solid rgba(246, 241, 232, .28); }
+  .jr-q { margin: 0 0 16px; font-weight: 300; font-size: clamp(1.8rem, 5.5vw, 3rem); line-height: 1.1; }
+  .jr-ask ul { margin: 0; padding-left: 20px; max-width: 58ch; color: #EADFD2; }
+  .jr-ask li { margin: 6px 0; }
+  .jr-invite { margin: 28px 0 0; max-width: 58ch; font-size: 1.12rem; }
+  .jr-facts { display: flex; flex-wrap: wrap; gap: 8px 28px; margin: 24px 0 0; padding: 0; list-style: none; }
+  .jr-facts b { margin-right: 6px; font-size: .82rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: #E6B8BE; }
+  .journey .btn.primary { background: #F6F1E8; border-color: #F6F1E8; color: #4A0A12; }
+  .journey .btn.primary:hover { background: #fff; border-color: #fff; }
+  .plan { list-style: none; margin: 26px 0 0; padding: 0; max-width: 62ch; }
+  .plan li { border-top: 1px solid var(--line); }
+  .plan label { display: grid; grid-template-columns: 34px 1fr; column-gap: 14px; padding: 16px 0; cursor: pointer; }
+  .plan input { grid-row: span 2; width: 24px; height: 24px; margin: 2px 0 0; accent-color: var(--wine); }
+  .plan strong { font-weight: 600; font-size: 1.12rem; }
+  .plan span { color: var(--muted); }
+  .plan input:checked ~ strong { color: var(--muted); text-decoration: line-through; text-decoration-color: var(--wine); }
+  .plan-prog { margin: 20px 0 0; font-weight: 600; color: var(--wine); }
+  .plan-bar { height: 6px; max-width: 62ch; margin-top: 8px; background: var(--sand); border-radius: 3px; overflow: hidden; }
+  .plan-bar i { display: block; height: 100%; width: 0; background: var(--wine); }
+  .plan-done { margin: 18px 0 0; padding: 16px 18px; max-width: 62ch; background: var(--sand); border-radius: 8px; font-weight: 500; }
+  .plan-done .btn { margin-left: 8px; }
+  .jr-grid { display: grid; gap: 32px; margin-top: 56px; }
+  @media (min-width: 860px) { .jr-grid { grid-template-columns: 1fr 1fr; gap: 48px; align-items: start; } }
+  .jr-card { padding: 22px; background: var(--paper); border: 1px solid var(--line); border-radius: 10px; }
+  .jr-card h3 { margin: 0 0 6px; font-weight: 600; font-size: 1.3rem; }
+  .jr-card > p { margin: 0; color: var(--muted); }
+  .jr-form { display: grid; gap: 10px; margin-top: 16px; }
+  .jr-form label { display: grid; gap: 4px; font-weight: 600; font-size: .95rem; }
+  .jr-form input, .jr-form select, .jr-form textarea { width: 100%; padding: 11px 12px; font: inherit; font-weight: 400;
+        color: var(--ink); background: #fff; border: 1.5px solid var(--line); border-radius: 6px; }
+  .jr-form textarea { resize: vertical; }
+  .jr-form :is(input, select, textarea):focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+  .jr-form .btn { justify-self: start; }
+  .jr-note { margin: 0; min-height: 1.2em; color: var(--wine); }
+  .jr-note.bad { color: #B3261E; }
+  .jr-stats { margin: 4px 0 14px; color: var(--muted); }
+  .jr-stats b { font-weight: 600; font-size: 1.2rem; color: var(--wine); }
+  .jr-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; max-height: 440px; overflow-y: auto; }
+  .jr-item { padding-top: 12px; border-top: 1px solid var(--line); }
+  .jr-item strong { font-weight: 600; }
+  .jr-item span { color: var(--muted); }
+  .jr-item p { margin: 4px 0 0; }
+
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#join">Skip to how to join</a>
+
+<header class="top">
+  <div class="wrap bar">
+    <a class="brand" href="#top"><span class="full">Mountain of Victory Gospel Church</span><span class="short">MVGC</span></a>
+    <nav class="links" aria-label="Page sections">
+      <a href="#week">This week</a>
+      <a href="#notes">Last meeting</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#upcoming">Coming up</a>
+      <a href="#celebrations">Celebrations</a>
+      <a href="#ministers">Ministers</a>
+      <a href="#app">The app</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a class="btn primary small js-register" href="register.html">Register</a>
+  </div>
+</header>
+
+<main id="top">
+  <section class="wrap hero">
+    <div>
+      <h1>New<br>Wine</h1>
+      <p class="dates"><strong>26th to 28th December 2026</strong><span>Church Auditorium</span><small>Theme text: Mark 14:25</small></p>
+      <p class="lede">New Wine is the theme of this year’s Youth Congress, our national youth retreat. Join us for 72 hours with God, Operation PUSH, and pray until something happens.</p>
+
+      <div class="count" id="count" aria-label="Time until New Wine begins">
+        <div><b id="cd-d">--</b><span>days</span></div>
+        <div><b id="cd-h">--</b><span>hours</span></div>
+        <div><b id="cd-m">--</b><span>minutes</span></div>
+        <div><b id="cd-s">--</b><span>seconds</span></div>
+      </div>
+      <p class="count-note" id="countNote" hidden></p>
+      <p class="registered" id="regCount" hidden></p>
+
+      <div class="cta">
+        <a class="btn primary js-register" href="register.html">Register for New Wine</a>
+        <a class="btn" href="#app">Get the app</a>
+      </div>
+    </div>
+    <figure class="flyer">
+      <img src="new-wine-flyer.jpg" width="864" height="1080" fetchpriority="high"
+           alt="New Wine flyer: Youth Congress, 26th to 28th December 2026, Church Auditorium. 72 hours with God, Operation PUSH.">
+    </figure>
+  </section>
+
+  <section class="block tint declare" id="declaration" aria-labelledby="dc-h">
+    <div class="wrap">
+      <h2 class="dc-title" id="dc-h">New Wine <span aria-hidden="true">🍷</span></h2>
+      <p class="dc-lead">
+        <span>The Best Kept for the Last.</span>
+        <span>The Brook That Flows from Jesus’ Side.</span>
+        <span>The Wine of the Everlasting One.</span>
+      </p>
+      <p class="dc-qual">
+        <span>Smooth in His presence.</span>
+        <span>Sweet in His Spirit.</span>
+        <span>Deep in its essence.</span>
+        <span>Lasting in its glory.</span>
+      </p>
+      <p class="dc-contrast">
+        <span>Not a passing taste, but an everlasting satisfaction.</span>
+        <span>Not the wine of yesterday, but the freshness of Eternity.</span>
+      </p>
+      <p class="dc-sign">72 Hours With God. A Generation On Fire.</p>
+    </div>
+  </section>
+
+  <section class="journey" id="journey" aria-labelledby="jr-h">
+    <div class="wrap">
+      <p class="eyebrow">From the Logistics Team · Operation PUSH 2026</p>
+      <h2 id="jr-h">How far will you travel to meet God?</h2>
+      <p class="jr-lede">Think about how far people travelled in Scripture because of a divine invitation.</p>
+      <div class="jr-trio">
+        <article><b>From the East</b><p>The Wise Men followed a star, looking for the King whose birth had been announced.</p><small>Matthew 2:1–2</small></article>
+        <article><b>Nazareth to Bethlehem</b><p>Joseph and Mary made the journey, carrying the Child who would be called the Saviour of the world.</p><small>Luke 2:4–5</small></article>
+        <article><b>They hurried</b><p>The shepherds heard the angels’ announcement and went in haste to see what the Lord had made known.</p><small>Luke 2:15–16</small></article>
+      </div>
+      <p class="jr-turn">Different people. Different journeys. One thing in common: <strong>none of them treated the invitation with indifference.</strong></p>
+
+      <div class="jr-ask">
+        <p class="jr-q">How far are you willing to travel for an encounter?</p>
+        <ul>
+          <li>How much inconvenience can you accept for the sake of meeting God?</li>
+          <li>Will distance, transport costs, your schedule or the comfort of home become reasons to miss what could be a defining moment?</li>
+        </ul>
+        <p class="jr-invite">We are not just inviting you to another gathering. We are inviting you to deliberately withdraw, seek God and give Him your undivided attention.</p>
+        <ul class="jr-facts">
+          <li><b>Theme</b>New Wine: 72 Hours With God. A Generation On Fire.</li>
+          <li><b>Dates</b>26 to 28 December 2026</li>
+          <li><b>Venue</b>Ori Oke Temi O Sese, Thy Will Bus Stop, Amuloko–Akanran Road, Ona Ara LGA, Ibadan</li>
+        </ul>
+        <div class="cta">
+          <a class="btn primary js-register" href="register.html">Register for New Wine</a>
+          <a class="btn" href="#travelplan" style="color:#F6F1E8;border-color:#F6F1E8">Start your journey</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="travelplan" aria-labelledby="tp-h">
+    <div class="wrap">
+      <h2 id="tp-h">Make the journey</h2>
+      <p class="intro">The journey begins long before you arrive at the venue. Don’t just desire the encounter. Tick each step as you do it. Your progress stays on this phone.</p>
+      <ul class="plan" id="planList"></ul>
+      <p class="plan-prog" id="planProg" aria-live="polite"></p>
+      <div class="plan-bar" aria-hidden="true"><i id="planBar"></i></div>
+      <p class="plan-done" id="planDone" hidden>You are ready. See you there! <a class="btn primary small js-register" href="register.html">Register now</a></p>
+
+      <div class="jr-grid" id="jrGrid">
+        <div class="jr-card">
+          <h3>Tell us how you are travelling</h3>
+          <p>Only your first name and town are shown, after a quick check. No phone numbers or links, please.</p>
+          <form class="jr-form" id="jrForm" novalidate>
+            <input class="wish-hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <label>First name <input type="text" name="jname" maxlength="30" autocomplete="given-name"></label>
+            <label>Coming from (town or area) <input type="text" name="jplace" maxlength="40" placeholder="e.g. Ogbomoso"></label>
+            <label>How will you travel?
+              <select name="jmode">
+                <option value="">Choose one</option>
+                <option value="bus">By bus or bike</option>
+                <option value="car">In my own car</option>
+                <option value="lift">With friends or family</option>
+                <option value="church">With church or group transport</option>
+                <option value="near">I live close by</option>
+              </select>
+            </label>
+            <label>A line for the others (optional) <textarea name="jmsg" rows="2" maxlength="140"></textarea></label>
+            <button class="btn primary" type="submit" id="jrBtn">Send my reply</button>
+            <p class="jr-note" id="jrNote" aria-live="polite"></p>
+          </form>
+        </div>
+        <div class="jr-card">
+          <h3>Who is coming</h3>
+          <p class="jr-stats" id="jrStats">Loading...</p>
+          <ul class="jr-list" id="jrList"></ul>
+        </div>
+      </div>
+      <p class="note" id="jrSoon" hidden>Replies open soon. For now, register and plan your journey above.</p>
+    </div>
+  </section>
+
+  <section class="block tint" id="foryou" aria-labelledby="fy-h">
+    <div class="wrap">
+      <h2 id="fy-h">Find your place</h2>
+      <p class="intro">Tell us who you are and where you worship, and this page shows what is on for you.</p>
+      <div class="picker">
+        <fieldset><legend>I am a</legend><div class="chips" id="audChips"></div></fieldset>
+        <label class="sel">My branch <select id="branchSel"></select></label>
+      </div>
+      <div class="for-you" id="forYou" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section class="block" id="week">
+    <div class="wrap">
+      <h2>This week</h2>
+      <p class="intro" id="weekIntro">What is on in the next seven days.</p>
+      <p class="next" id="nextUp" hidden></p>
+      <div id="weekList"><p class="note">Loading this week’s programmes...</p></div>
+      <h3 class="sub">Our weekly rhythm</h3>
+      <ul class="rhythm" id="rhythm"></ul>
+    </div>
+  </section>
+
+  <section class="block tint" id="notes">
+    <div class="wrap">
+      <h2>From the last meeting</h2>
+      <p class="intro">Missed it, or want to go over it again? Here is what was shared.</p>
+      <div class="notes" id="notesList"><p class="note">Loading...</p></div>
+    </div>
+  </section>
+
+  <section class="block" id="gallery">
+    <div class="wrap">
+      <h2>Gallery</h2>
+      <p class="intro" id="galleryIntro">A look back at our services across the branches.</p>
+      <div class="gallery" id="galleryGrid"><p class="note">Loading photos...</p></div>
+      <button class="btn small g-more" id="galleryMore" type="button" hidden>Show more photos</button>
+      <p class="g-share">Took photos at a service? Share them through the app after you check in. Photos are reviewed before they appear here. <a href="#app">Get the app</a></p>
+      <dialog class="lb" id="lightbox" aria-label="Photo viewer">
+        <button class="lb-x" type="button" aria-label="Close">×</button>
+        <button class="lb-nav lb-prev" type="button" aria-label="Previous photo">‹</button>
+        <figure><img id="lbImg" alt=""><figcaption id="lbCap"></figcaption><div class="lb-react" id="lbReact"></div></figure>
+        <button class="lb-nav lb-next" type="button" aria-label="Next photo">›</button>
+      </dialog>
+    </div>
+  </section>
+
+  <section class="block tint" id="upcoming">
+    <div class="wrap">
+      <h2>Coming up</h2>
+      <p class="intro">Special programmes and conventions, so you can plan ahead.</p>
+      <div class="cels" id="upList"><p class="note">Loading...</p></div>
+    </div>
+  </section>
+
+  <section class="block" id="join">
+    <div class="wrap">
+      <h2>How to be part of New Wine</h2>
+      <p class="intro">Three quick steps. Do them in any order, but do all three.</p>
+      <ol class="steps">
+        <li>
+          <h3>Register</h3>
+          <p>It takes about a minute and it’s open to everyone, members and guests.</p>
+          <a class="btn primary small js-register" href="register.html">Register now</a>
+        </li>
+        <li>
+          <h3>Join the community</h3>
+          <p>Get daily prayer points, updates and the schedule on WhatsApp.</p>
+          <a class="btn small js-wa" href="#" target="_blank" rel="noopener">Join the WhatsApp community</a>
+        </li>
+        <li>
+          <h3>Get the app</h3>
+          <p>Programme alarms, attendance, the Bible quiz and the countdown, all on your phone.</p>
+          <a class="btn small" href="#app">See how to install it</a>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="block tint" id="celebrations">
+    <div class="wrap">
+      <h2>Celebrations</h2>
+      <p class="intro">Birthdays, anniversaries and winners. When one of us has something to celebrate, we celebrate together.</p>
+      <div class="cels" id="cels"><p class="note">Loading celebrations...</p></div>
+    </div>
+  </section>
+
+  <section class="block" id="ministers" hidden>
+    <div class="wrap">
+      <h2>Our Ministers</h2>
+      <p class="intro">The men and women of God who will minister at Operation PUSH 2026, from our own house and from afar.</p>
+      <div id="minGroups"></div>
+    </div>
+  </section>
+
+  <section class="block" id="app">
+    <div class="wrap">
+      <h2>Take it with you</h2>
+      <p class="intro">The church app keeps you ready for every programme and helps you stay consistent.</p>
+      <ul class="feat">
+        <li><strong>Countdown and alarms</strong><span>Know exactly when the next programme starts, and get alerted when it does.</span></li>
+        <li><strong>Attendance and consistency</strong><span>Mark your attendance and watch your consistency grow toward the award.</span></li>
+        <li><strong>Bible quiz and leaderboard</strong><span>Test yourself and see where you stand.</span></li>
+        <li><strong>Notice board</strong><span>Announcements and messages from the pastors, in one place.</span></li>
+        <li><strong>Live stream</strong><span>Can’t be there? Watch online and still check in.</span></li>
+        <li><strong>Photos and celebrations</strong><span>Share moments from the programmes and see who we’re celebrating.</span></li>
+      </ul>
+
+      <div class="apk" id="apkBlock" hidden>
+        <h3>Download for Android</h3>
+        <div class="apk-grid">
+          <a class="btn primary" id="apk64" href="#" rel="noopener" hidden>Most phones <small></small></a>
+          <a class="btn" id="apk32" href="#" rel="noopener" hidden>Older phones <small></small></a>
+          <a class="btn" id="apkAll" href="#" rel="noopener" hidden>Not sure? <small></small></a>
+        </div>
+        <p class="note">Not sure which to choose? Pick “Not sure”. It works on every phone.</p>
+      </div>
+
+      <div class="get">
+        <a class="btn primary" id="apkBtn" href="#" target="_blank" rel="noopener" hidden>Download for Android</a>
+        <a class="btn js-web" href="#" target="_blank" rel="noopener">Open on iPhone or in your browser</a>
+      </div>
+      <p class="note" id="apkSoon" hidden>The Android download link is coming soon.</p>
+
+      <details>
+        <summary>Which file do I choose, and how do I install it?</summary>
+        <ol>
+          <li>Tap “Most phones”. If your phone is older or entry-level, or the app says it can’t be installed, use “Older phones” instead. Not sure? “Not sure” works on every phone.</li>
+          <li>Let the file finish downloading, then open it.</li>
+          <li>If Android asks, allow installing from this source. It asks once for your browser.</li>
+          <li>If Google Play Protect warns about an unrecognised app, tap More details, then Install anyway.</li>
+          <li>Tap Install, then open the app.</li>
+        </ol>
+        <p>Android shows these warnings because the app isn’t on the Play Store yet. That’s expected for our own app.</p>
+      </details>
+      <details>
+        <summary>How to add it to an iPhone</summary>
+        <ol>
+          <li>Open “Open on iPhone or in your browser” in Safari.</li>
+          <li>Tap the Share button.</li>
+          <li>Choose Add to Home Screen, then tap Add.</li>
+        </ol>
+      </details>
+    </div>
+  </section>
+
+  <section class="block" id="follow" hidden>
+    <div class="wrap">
+      <h2>Watch and follow</h2>
+      <p class="intro">Follow us online so you never miss a service, a message or a live stream.</p>
+      <div class="follow" id="socialList"></div>
+    </div>
+  </section>
+
+  <section class="block" id="contact">
+    <div class="wrap">
+      <h2>Questions? Talk to us</h2>
+      <p class="intro">Call or message any of these numbers and someone will help you.</p>
+      <ul class="phones" id="phoneList"></ul>
+      <p class="venue">Venue: Church Auditorium. <a id="mapLink" href="#" target="_blank" rel="noopener" hidden>Open in Google Maps</a></p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Mountain of Victory Gospel Church</p>
+    <p>New Wine. Youth Congress 2026. 72 hours with God, Operation PUSH: pray until something happens.</p>
+  </div>
+</footer>
+
+<noscript><p class="wrap note">Please turn on JavaScript to see the countdown and celebrations.</p></noscript>
+
+<script>
+// ---------- SETTINGS (edit here) ----------
+const CONFIG = {
+  supabaseUrl: 'https://tyfnbookxyhiqjnrmofg.supabase.co',
+  supabaseKey: 'sb_publishable_fEc4bne_5UYvjUluAHECCw_8asyHars',
+  celebrationsTable: 'celebrations',      // the table your Celebrations admin screen writes to
+  registerUrl: 'https://jazzy-lebkuchen-53ff18.netlify.app',           // keep the register page in the same folder
+  whatsappGroup: 'https://chat.whatsapp.com/InQrB0QC87s1IpndnlARFm?s=cl&p=a&mlu=4&ilr=4&iam=2',
+  // Android downloads: paste your three GitHub links here. Leave a url empty to hide that button.
+  androidApk: {
+    arm64: { url: 'https://github.com/omargbems/church-app-downloads/releases/latest/download/church-app-arm64.apk', size: 'about 24.7 MB' },    // most phones (64-bit)
+    arm32: { url: 'https://github.com/omargbems/church-app-downloads/releases/latest/download/church-app-32bit.apk', size: 'about 22.1 MB' },    // older and entry-level phones (32-bit)
+    both:  { url: 'https://github.com/omargbems/church-app-downloads/releases/latest/download/church-app-universal.apk', size: 'about 43.2 MB' }, // works on both
+  },
+  // Old single link. Only used while the three links above are empty.
+  androidApkUrl: '',   // old single link, no longer needed
+  webAppUrl: 'https://operationpush2026.netlify.app',
+  mapUrl: "https://www.google.com/maps/place/7%C2%B019'16.9%22N+3%C2%B058'02.5%22E/@7.3213717,3.96737,15z/data=!4m4!3m3!8m2!3d7.3213717!4d3.96737?force=pwa&source=mlapk&g_ep=Eg1tbF8yMDI2MTAyN18wIOC7DCoASAJQAQ%3D%3D",                             // paste a Google Maps link to the auditorium
+  socials: [                              // paste the links you have, leave the rest empty
+    { name: 'YouTube', url: 'https://www.youtube.com/@temioseseworldwide' },
+    { name: 'Facebook', url: 'https://www.facebook.com/mvgc.temiosese.2025' },
+    { name: 'Email', url: 'mailto:temiosesemvgc@gmail.com' },
+  ],
+  phones: ['+2347053716567', '+2349058531443', '+2348169617998'],
+  countMembers: false,                    // true = also add app members (needs the public_member_count SQL)
+};
+// ------------------------------------------
+
+const $ = (id) => document.getElementById(id);
+const isUrl = (u) => /^https:\/\//.test(u || '');
+const isLink = (u) => /^(https:\/\/|mailto:)/.test(u || '');
+function el(tag, cls, text) {
+  const n = document.createElement(tag);
+  if (cls) n.className = cls;
+  if (text != null) n.textContent = text;
+  return n;
+}
+
+// ----- Links -----
+document.querySelectorAll('.js-register').forEach((a) => (a.href = CONFIG.registerUrl));
+document.querySelectorAll('.js-wa').forEach((a) => (a.href = CONFIG.whatsappGroup));
+document.querySelectorAll('.js-web').forEach((a) => (a.href = CONFIG.webAppUrl));
+let apkShown = 0;
+[['apk64', 'arm64'], ['apk32', 'arm32'], ['apkAll', 'both']].forEach(([id, k]) => {
+  const c = (CONFIG.androidApk || {})[k];
+  if (!c || !isUrl(c.url)) return;
+  const a = $(id);
+  a.href = c.url;
+  a.querySelector('small').textContent = c.size || '';
+  a.hidden = false;
+  apkShown++;
+});
+if (apkShown) { $('apkBlock').hidden = false; }
+else if (isUrl(CONFIG.androidApkUrl)) { $('apkBtn').href = CONFIG.androidApkUrl; $('apkBtn').hidden = false; }
+else { $('apkSoon').hidden = false; }
+if (isUrl(CONFIG.mapUrl)) { $('mapLink').href = CONFIG.mapUrl; $('mapLink').hidden = false; }
+
+const socials = CONFIG.socials.filter((s) => isLink(s.url));
+if (socials.length) {
+  $('follow').hidden = false;
+  socials.forEach((s) => {
+    const a = el('a', 'btn small', s.name);
+    a.href = s.url;
+    if (isUrl(s.url)) { a.target = '_blank'; a.rel = 'noopener'; }
+    $('socialList').appendChild(a);
+  });
+}
+
+CONFIG.phones.forEach((p) => {
+  const li = el('li');
+  li.appendChild(el('span', 'num', p.replace(/^\+234(\d{3})(\d{3})(\d{4})$/, '+234 $1 $2 $3')));
+  const call = el('a', 'btn small', 'Call'); call.href = 'tel:' + p;
+  const wa = el('a', 'btn small', 'WhatsApp'); wa.href = 'https://wa.me/' + p.replace('+', ''); wa.target = '_blank'; wa.rel = 'noopener';
+  li.append(call, wa);
+  $('phoneList').appendChild(li);
+});
+
+// ----- Countdown to Dec 26 (Lagos time) -----
+(function () {
+  const start = new Date('2026-12-26T00:00:00+01:00').getTime();
+  const end = new Date('2026-12-29T00:00:00+01:00').getTime();
+  const pad = (n) => String(n).padStart(2, '0');
+  function tick() {
+    const now = Date.now();
+    if (now >= end || now >= start) {
+      $('count').hidden = true;
+      $('countNote').hidden = false;
+      $('countNote').textContent = now >= end
+        ? 'Thank you for being part of New Wine 2026.'
+        : 'It’s happening now. Join us in the auditorium.';
+      return;
+    }
+    let s = Math.floor((start - now) / 1000);
+    const d = Math.floor(s / 86400); s %= 86400;
+    const h = Math.floor(s / 3600); s %= 3600;
+    const m = Math.floor(s / 60); s %= 60;
+    $('cd-d').textContent = d;
+    $('cd-h').textContent = pad(h);
+    $('cd-m').textContent = pad(m);
+    $('cd-s').textContent = pad(s);
+  }
+  tick();
+  setInterval(tick, 1000);
+})();
+
+// ----- Celebrations (read live from Supabase) -----
+const REST = `${CONFIG.supabaseUrl}/rest/v1`;
+const AUTH = { apikey: CONFIG.supabaseKey, Authorization: 'Bearer ' + CONFIG.supabaseKey };
+
+const pick = (row, keys) => {
+  for (const k of keys) {
+    const v = row[k];
+    if (v !== undefined && v !== null && String(v).trim() !== '') return v;
+  }
+  return '';
+};
+const isHidden = (r) =>
+  r.is_published === false || r.published === false || r.is_active === false ||
+  r.active === false || r.hidden === true || r.is_hidden === true;
+
+function normalize(r) {
+  const photo = String(pick(r, ['photo_url', 'image_url', 'photo', 'image', 'picture_url', 'media_url']));
+  const dateRaw = pick(r, ['celebration_date', 'occasion_date', 'event_date', 'date']);
+  return {
+    id: String(pick(r, ['id', 'uuid'])),
+    title: String(pick(r, ['title', 'headline', 'name', 'heading'])),
+    message: String(pick(r, ['message', 'body', 'description', 'details', 'note', 'text'])),
+    tag: String(pick(r, ['occasion', 'type', 'kind', 'category'])),
+    photo: isUrl(photo) ? photo : '',
+    dateRaw,
+    ts: Date.parse(pick(r, ['created_at', 'updated_at']) || dateRaw) || 0,
+  };
+}
+function emojiFor(c) {
+  const t = (c.tag + ' ' + c.title).toLowerCase();
+  if (/birth/.test(t)) return '🎂';
+  if (/wedding|anniv/.test(t)) return '💍';
+  if (/win|contest|quiz|champ/.test(t)) return '🏆';
+  return '🎉';
+}
+// Day and month only, so a birthday never shows someone's age.
+function fmtDate(raw) {
+  const t = Date.parse(raw);
+  return t ? new Date(t).toLocaleDateString('en-GB', { day: 'numeric', month: 'long' }) : '';
+}
+
+// ----- Wishes: anyone can leave one under a celebration -----
+const WISH_GAP_MS = 20000; // one wish per device every 20 seconds
+const NO_LINKS = /(https?:\/\/|www\.)/i;
+function store(fn) { try { return fn(); } catch (_) { return null; } }
+function wishLabel(n) { return n ? 'Read and leave wishes (' + n + ')' : 'Leave a wish'; }
+
+function wishItem(w) {
+  const li = el('li', 'wish');
+  li.appendChild(el('strong', null, w.author_name || w.name || 'Someone'));
+  li.appendChild(el('p', null, w.message || w.wish || w.body || ''));
+  return li;
+}
+
+function wishesBlock(c, wishes) {
+  let count = wishes.length;
+  const box = el('details', 'wishes');
+  const sum = el('summary', null, wishLabel(count));
+  const list = el('ul', 'wish-list');
+  wishes.forEach((w) => list.appendChild(wishItem(w)));
+
+  const form = el('form', 'wish-form');
+  form.noValidate = true;
+
+  const hp = document.createElement('input'); // bots fill this in, people never see it
+  hp.type = 'text'; hp.className = 'wish-hp'; hp.tabIndex = -1; hp.autocomplete = 'off';
+  hp.setAttribute('aria-hidden', 'true');
+
+  const name = document.createElement('input');
+  name.type = 'text'; name.maxLength = 60; name.placeholder = 'Your name'; name.autocomplete = 'name';
+  name.setAttribute('aria-label', 'Your name');
+  name.value = store(() => localStorage.getItem('wishName')) || '';
+
+  const msg = document.createElement('textarea');
+  msg.rows = 3; msg.maxLength = 280; msg.placeholder = 'Write your wish';
+  msg.setAttribute('aria-label', 'Your wish');
+
+  const btn = el('button', 'btn small primary', 'Send wish');
+  btn.type = 'submit';
+  const note = el('p', 'wish-note');
+  note.setAttribute('aria-live', 'polite');
+  const say = (text, bad) => { note.textContent = text; note.classList.toggle('bad', !!bad); };
+
+  form.append(hp, name, msg, btn, note);
+  box.append(sum, list, form);
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    say('');
+    if (hp.value) return;
+    const nm = name.value.trim();
+    const tx = msg.value.trim();
+    if (!nm) { say('Please add your name.', true); name.focus(); return; }
+    if (tx.length < 2) { say('Please write your wish.', true); msg.focus(); return; }
+    if (NO_LINKS.test(nm) || NO_LINKS.test(tx)) { say('Please leave your wish without links.', true); return; }
+    const last = Number(store(() => localStorage.getItem('wishAt')) || 0);
+    if (Date.now() - last < WISH_GAP_MS) { say('Please wait a few seconds before sending another wish.', true); return; }
+
+    btn.disabled = true;
+    btn.textContent = 'Sending...';
+    try {
+      const res = await fetch(`${REST}/celebration_wishes`, {
+        method: 'POST',
+        headers: { ...AUTH, 'Content-Type': 'application/json', Prefer: 'return=minimal' },
+        body: JSON.stringify({ celebration_id: c.id, author_name: nm, message: tx }),
+      });
+      if (!res.ok) { console.error('Wish failed', res.status, await res.text()); throw new Error(String(res.status)); }
+      store(() => { localStorage.setItem('wishAt', String(Date.now())); localStorage.setItem('wishName', nm); });
+      count += 1;
+      sum.textContent = wishLabel(count);
+      list.prepend(wishItem({ author_name: nm, message: tx }));
+      msg.value = '';
+      say('Thank you! Your wish has been sent.', false);
+    } catch (_) {
+      say('We couldn’t send your wish. Check your connection and try again.', true);
+    } finally {
+      btn.disabled = false;
+      btn.textContent = 'Send wish';
+    }
+  });
+  return box;
+}
+
+function celebrationCard(c, feature, wishes) {
+  const card = el('article', 'cel' + (feature ? ' feature' : ''));
+  const media = el('div', 'cel-media');
+  if (c.photo) {
+    const img = document.createElement('img');
+    img.src = c.photo; img.alt = ''; img.loading = 'lazy';
+    img.onerror = () => { media.textContent = emojiFor(c); };
+    media.appendChild(img);
+  } else {
+    media.textContent = emojiFor(c);
+  }
+  const body = el('div', 'cel-body');
+  if (c.tag) body.appendChild(el('p', 'cel-tag', c.tag));
+  body.appendChild(el('h3', null, c.title || 'A moment to celebrate'));
+  if (c.message) {
+    const p = el('p', 'cel-msg', c.message);
+    const more = el('button', 'read-more', 'Read more');
+    more.type = 'button';
+    more.hidden = true; // shown by markClamped() only when the note is actually cut off
+    more.setAttribute('aria-expanded', 'false');
+    more.addEventListener('click', () => {
+      const open = p.classList.toggle('open');
+      more.textContent = open ? 'Show less' : 'Read more';
+      more.setAttribute('aria-expanded', String(open));
+    });
+    body.append(p, more);
+  }
+  const d = fmtDate(c.dateRaw);
+  if (d) body.appendChild(el('p', 'cel-date', d));
+  if (wishes && c.id) body.appendChild(wishesBlock(c, wishes.slice()));
+  card.append(media, body);
+  return card;
+}
+function showNote(msg) {
+  const box = $('cels');
+  box.textContent = '';
+  box.appendChild(el('p', 'note', msg));
+}
+
+// Returns { celebrationId: [wish, wish, ...] } with the newest first.
+async function loadWishes(ids) {
+  const by = {};
+  if (!ids.length) return by;
+  const url = `${REST}/celebration_wishes?select=*&celebration_id=in.(${ids.join(',')})&limit=300`;
+  const res = await fetch(url, { headers: AUTH });
+  if (!res.ok) { console.error('Wishes request failed', res.status, await res.text()); throw new Error(String(res.status)); }
+  (await res.json())
+    .filter((w) => w.is_visible !== false && w.is_approved !== false && w.approved !== false &&
+                   w.hidden !== true && w.is_hidden !== true)
+    .sort((a, b) => (Date.parse(b.created_at) || 0) - (Date.parse(a.created_at) || 0))
+    .forEach((w) => {
+      const k = String(w.celebration_id);
+      if (!by[k]) by[k] = [];
+      by[k].push(w);
+    });
+  return by;
+}
+
+async function loadCelebrations() {
+  const base = `${REST}/${CONFIG.celebrationsTable}?select=*&limit=40`;
+  try {
+    // Newest first if the table has created_at; otherwise fall back to unordered.
+    let res = await fetch(base + '&order=created_at.desc', { headers: AUTH });
+    if (res.status === 400) res = await fetch(base, { headers: AUTH });
+    if (!res.ok) {
+      console.error('Celebrations request failed', res.status, await res.text());
+      throw new Error(String(res.status));
+    }
+    const rows = await res.json();
+    const items = rows.filter((r) => !isHidden(r)).map(normalize)
+      .filter((c) => c.title || c.message)
+      .sort((a, b) => b.ts - a.ts)
+      .slice(0, 7);
+    if (!items.length) return showNote('Nothing to celebrate just yet. Check back soon.');
+
+    // Wishes are optional: if that table isn't set up yet, the cards still show.
+    let wishesBy = null;
+    try { wishesBy = await loadWishes(items.map((c) => c.id).filter(Boolean)); }
+    catch (e) { console.error('Wishes unavailable', e); }
+
+    const box = $('cels');
+    box.textContent = '';
+    items.forEach((c, i) =>
+      box.appendChild(celebrationCard(c, i === 0, wishesBy ? (wishesBy[c.id] || []) : null)));
+    markClamped();
+  } catch (e) {
+    showNote('We couldn’t load the celebrations right now. Please refresh in a moment.');
+  }
+}
+loadCelebrations();
+
+// ----- Ministers (read live from Supabase, shown as sliders) -----
+const MIN_GROUPS = [
+  { key: 'guest', title: 'Special Guests', fallbackTag: 'Special Guest' },
+  { key: 'home',  title: 'Home Ministers and Hosts', fallbackTag: 'Home Minister' },
+];
+const TITLE_WORDS = /^(pastor|apostle|apst\.?|chap\.?|dcn\.?|deacon|mrs\.?|mr\.?|dr\.?|rev\.?|prof\.?|elder|evang\.?|bishop|prophet|prophetess|and|&)$/i;
+function initialsOf(name) {
+  const words = name.split(/\s+/).filter((w) => w && !TITLE_WORDS.test(w));
+  return (words.length ? words : name.split(/\s+/)).slice(0, 2).map((w) => w[0]).join('').toUpperCase();
+}
+
+function ministerCard(m, fallbackTag) {
+  const card = el('article', 'min-card');
+  const photo = el('div', 'min-photo');
+  const badge = () => { photo.textContent = ''; photo.appendChild(el('span', 'min-badge', initialsOf(m.full_name))); };
+  if (isUrl(m.photo_url)) {
+    const img = document.createElement('img');
+    img.src = m.photo_url; img.alt = m.full_name; img.loading = 'lazy';
+    img.onerror = badge;
+    photo.appendChild(img);
+  } else { badge(); }
+  const body = el('div', 'min-body');
+  body.appendChild(el('p', 'min-tag', m.role_label || fallbackTag));
+  body.appendChild(el('h4', null, m.full_name));
+  if (m.ministry) body.appendChild(el('p', 'min-sub', m.ministry));
+  if (m.city) body.appendChild(el('p', 'min-sub', m.city));
+  if (m.topic) {
+    const t = el('p', 'min-topic', m.topic);
+    if (m.bible_reference) t.appendChild(el('span', null, m.bible_reference));
+    body.appendChild(t);
+  }
+  card.append(photo, body);
+  return card;
+}
+
+function ministerSlider(group, items) {
+  const wrap = el('div', 'min-group');
+  const head = el('div', 'min-head');
+  head.appendChild(el('h3', null, group.title));
+  const nav = el('div', 'min-nav');
+  const prev = el('button', null, '‹'); prev.type = 'button'; prev.setAttribute('aria-label', 'Previous');
+  const next = el('button', null, '›'); next.type = 'button'; next.setAttribute('aria-label', 'Next');
+  nav.append(prev, next);
+  head.appendChild(nav);
+
+  const track = el('div', 'min-track');
+  track.tabIndex = 0;
+  track.setAttribute('role', 'region');
+  track.setAttribute('aria-label', group.title);
+  items.forEach((m) => track.appendChild(ministerCard(m, group.fallbackTag)));
+  wrap.append(head, track);
+
+  const step = () => (track.firstElementChild ? track.firstElementChild.offsetWidth + 16 : 280);
+  const atEnd = () => track.scrollLeft + track.clientWidth >= track.scrollWidth - 4;
+  const move = (dir) => {
+    if (dir > 0 && atEnd()) track.scrollTo({ left: 0, behavior: 'smooth' });
+    else track.scrollBy({ left: dir * step(), behavior: 'smooth' });
+  };
+  prev.addEventListener('click', () => move(-1));
+  next.addEventListener('click', () => move(1));
+
+  // Arrows only when there is more than one screen of cards.
+  const fit = () => { nav.hidden = track.scrollWidth <= track.clientWidth + 4; };
+  window.addEventListener('resize', fit);
+  setTimeout(fit, 0);
+
+  // Gentle auto-slide; stops when someone touches, hovers or focuses it, or prefers reduced motion.
+  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    let paused = false;
+    ['pointerenter', 'focusin', 'touchstart'].forEach((ev) => wrap.addEventListener(ev, () => (paused = true), { passive: true }));
+    ['pointerleave', 'focusout'].forEach((ev) => wrap.addEventListener(ev, () => (paused = false)));
+    setInterval(() => { if (!paused && !document.hidden && !nav.hidden) move(1); }, 4500);
+  }
+  return wrap;
+}
+
+async function loadMinisters() {
+  try {
+    const res = await fetch(`${REST}/ministers?select=*&is_published=eq.true&order=sort_order.asc,created_at.asc`, { headers: AUTH });
+    if (!res.ok) throw new Error(String(res.status));
+    const rows = (await res.json()).filter((m) => m.full_name);
+    const box = $('minGroups');
+    MIN_GROUPS.forEach((g) => {
+      const items = rows.filter((m) => m.group_type === g.key);
+      if (items.length) box.appendChild(ministerSlider(g, items));
+    });
+    if (box.children.length) $('ministers').hidden = false;   // no ministers yet: the section stays hidden
+  } catch (e) { console.error('Ministers unavailable', e); }
+}
+loadMinisters();
+
+// Show "Read more" only on notes that are really cut off at 5 lines.
+function markClamped() {
+  document.querySelectorAll('.cel-msg').forEach((p) => {
+    const btn = p.nextElementSibling;
+    if (!btn || !btn.classList.contains('read-more')) return;
+    if (p.classList.contains('open')) { btn.hidden = false; return; }
+    btn.hidden = !(p.scrollHeight > p.clientHeight + 1);
+  });
+}
+let clampTimer;
+window.addEventListener('resize', () => { clearTimeout(clampTimer); clampTimer = setTimeout(markClamped, 150); });
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(markClamped);
+
+// ----- How many have registered -----
+// Counts everyone who used the registration form (members and guests alike) for Operation PUSH.
+// With countMembers: true it also adds app members, using a small public_member_count() function.
+async function loadRegisteredCount() {
+  try {
+    const res = await fetch(`${REST}/event_headcounts?select=registered&slug=eq.convention`, { headers: AUTH });
+    if (!res.ok) throw new Error(String(res.status));
+    const rows = await res.json();
+    let n = rows.length ? Number(rows[0].registered) || 0 : 0;
+    if (CONFIG.countMembers) {
+      const r2 = await fetch(`${REST}/rpc/public_member_count`, {
+        method: 'POST', headers: { ...AUTH, 'Content-Type': 'application/json' }, body: '{}',
+      });
+      if (r2.ok) n += Number(await r2.json()) || 0;
+      else console.error('Member count failed', r2.status, await r2.text());
+    }
+    const box = $('regCount');
+    box.textContent = '';
+    if (n > 0) {
+      box.appendChild(el('b', null, String(n)));
+      box.appendChild(document.createTextNode(n === 1 ? ' person has registered so far.' : ' people have registered so far.'));
+    } else {
+      box.textContent = 'Be among the first to register.';
+    }
+    box.hidden = false;
+  } catch (e) {
+    console.error('Registered count unavailable', e); // the page works fine without it
+  }
+}
+loadRegisteredCount();
+
+// =====================================================================
+// CHURCH HOME: find your place, this week, last meeting, coming up
+// =====================================================================
+const CHURCH = {
+  // Branches are recognised by these words in the services table, so
+  // "Headquarter" and "Headquartes" both count as Headquarters. A service
+  // with no branch, or naming several, is shown to everyone.
+  branches: [
+    { key: 'headquarters', label: 'Headquarters', match: /head\s*qu/i },
+    { key: 'alagbede', label: 'Alagbede', match: /alag/i },
+    { key: 'ori-oke-aanu', label: 'Ori Oke Aanu', match: /ori\s*oke/i },
+    { key: 'online', label: 'Online', match: /online/i },
+  ],
+  audiences: [
+    { key: 'visitor', label: 'Visitor', arm: null, title: 'You are welcome here',
+      text: 'Come as you are. Choose your branch to see where and when we meet this week, or register for New Wine.',
+      links: [['Register for New Wine', 'register'], ['See this week', 'week']] },
+    { key: 'parent', label: 'Parent', arm: 'children', title: 'For parents',
+      text: 'The children’s programmes for your branch are marked on the schedule below. For anything about your child, call any of the numbers under Contact.',
+      links: [['See this week', 'week'], ['Contact us', 'contact']] },
+    { key: 'teen', label: 'Teen', arm: 'teens', title: 'For teens',
+      text: 'Programmes for teens are marked on the schedule below. Join the community on WhatsApp and get the app to follow your own attendance.',
+      links: [['Join on WhatsApp', 'whatsapp'], ['Get the app', 'app']] },
+    { key: 'youth', label: 'Youth', arm: 'youths', title: 'For youths',
+      text: 'New Wine is our big moment this year. Register, then keep your consistency going all through the month with the app.',
+      links: [['Register for New Wine', 'register'], ['Get the app', 'app']] },
+    { key: 'member', label: 'Member', arm: 'members', title: 'For members',
+      text: 'Catch up on what was shared at the last meeting, see this week’s programmes and plan ahead for what is coming up.',
+      links: [['Last meeting', 'notes'], ['Coming up', 'upcoming']] },
+  ],
+  // Shown under "Our weekly rhythm". Edit freely; add time: '5:00 PM' to show one.
+  rhythm: [
+    { day: 'Sunday', name: 'Sunday service', where: 'every branch', branch: null },
+    { day: 'Tuesday', name: 'Mountain Program', where: '', branch: null },
+    { day: 'Wednesday', name: 'Revival Hour', where: 'Alagbede branch', branch: 'alagbede' },
+    { day: 'Thursday', name: 'Bible study', where: 'Headquarters', branch: 'headquarters' },
+    { day: 'Friday', name: 'Vigils', where: 'different groups and branches', branch: null },
+  ],
+};
+const BR = CHURCH.branches;
+const LINKS = { register: CONFIG.registerUrl, whatsapp: CONFIG.whatsappGroup, week: '#week', notes: '#notes',
+                upcoming: '#upcoming', app: '#app', contact: '#contact' };
+const ARM_LABEL = { children: 'Children', teens: 'Teens', youths: 'Youths', members: 'Members' };
+const DAY = 86400e3;
+
+const lagos = (ms, o) => new Date(ms).toLocaleDateString('en-GB', Object.assign({ timeZone: 'Africa/Lagos' }, o));
+const t12 = (hm) => {
+  const [h, m] = hm.split(':').map(Number);
+  return ((h % 12) || 12) + ':' + String(m).padStart(2, '0') + (h < 12 ? ' AM' : ' PM');
+};
+const branchOf = (txt) => {
+  if (!txt) return null;
+  const m = BR.filter((b) => b.match.test(txt));
+  return m.length === 1 ? m[0].key : null;
+};
+function linkBtn(label, href, cls) {
+  const a = el('a', 'btn small' + (cls ? ' ' + cls : ''), label);
+  a.href = href;
+  if (isUrl(href)) { a.target = '_blank'; a.rel = 'noopener'; }
+  return a;
+}
+const add = (box, label, href, cls) => { if (isUrl(href)) box.appendChild(linkBtn(label, href, cls)); };
+
+// ----- What the visitor chose (remembered on this device) -----
+const sel = { aud: store(() => localStorage.getItem('aud')), branch: store(() => localStorage.getItem('branch')) };
+if (!CHURCH.audiences.some((a) => a.key === sel.aud)) sel.aud = 'visitor';
+if (sel.branch !== 'all' && !BR.some((b) => b.key === sel.branch)) sel.branch = 'all';
+const save = () => store(() => { localStorage.setItem('aud', sel.aud); localStorage.setItem('branch', sel.branch); });
+const armOf = () => CHURCH.audiences.find((a) => a.key === sel.aud).arm;
+
+// Children's programmes only show for parents; other arms see their own plus anything for everyone.
+function visible(it) {
+  if (sel.branch !== 'all' && it.branch && it.branch !== sel.branch) return false;
+  const a = armOf();
+  if (it.arm === 'children' && a !== 'children') return false;
+  if (it.arm && a && it.arm !== a) return false;
+  return true;
+}
+
+let SVC = null;   // null = loading, 'error' = failed, otherwise an array
+let NOTES = null;
+
+function svcOf(r) {
+  const hm = String(r.start_time || '09:00').slice(0, 5);
+  return {
+    name: r.name || 'Programme', hm, ts: Date.parse(r.service_date + 'T' + hm + ':00+01:00') || 0,
+    branchText: r.branch || '', branch: branchOf(r.branch), arm: r.arm || null, kind: r.kind || '',
+    convention: !!r.is_convention, place: r.location_address || '', map: r.map_url || '',
+    stream: r.stream_url || '', flier: r.flier_url || '',
+  };
+}
+function noteOf(r) {
+  const tk = r.takeaways;
+  const list = (Array.isArray(tk) ? tk : String(tk || '').split('\n')).map((t) => String(t).trim()).filter(Boolean);
+  return {
+    date: pick(r, ['session_date', 'date', 'created_at']), title: String(pick(r, ['title', 'topic'])),
+    programme: String(pick(r, ['programme', 'service_name'])), preacher: String(pick(r, ['preacher', 'speaker'])),
+    scripture: String(pick(r, ['scripture', 'scripture_ref'])), summary: String(pick(r, ['summary', 'excerpt'])),
+    takeaways: list, media: String(pick(r, ['media_url', 'stream_url'])), notesUrl: String(pick(r, ['notes_url'])),
+    branchText: String(r.branch || ''), branch: branchOf(r.branch), arm: r.arm || null,
+  };
+}
+
+// ----- Pieces -----
+function progRow(s) {
+  const li = el('li', 'prog');
+  const d = el('div', 'prog-day');
+  d.append(el('b', null, lagos(s.ts, { day: 'numeric' })), el('span', null, lagos(s.ts, { weekday: 'short' })));
+  const body = el('div');
+  const h = el('h3', null, s.name);
+  if (s.arm) h.appendChild(el('span', 'tag', ARM_LABEL[s.arm] || s.arm));
+  body.append(h, el('p', 'meta', t12(s.hm) + ' · ' + (s.branchText || 'All branches') + (s.place ? ' · ' + s.place : '')));
+  const a = el('div', 'acts');
+  if (s.convention) add(a, 'Register', CONFIG.registerUrl, 'primary');
+  add(a, 'Watch live', s.stream);
+  add(a, 'Map', s.map);
+  if (a.children.length) body.appendChild(a);
+  li.append(d, body);
+  return li;
+}
+function upCard(s) {
+  const card = el('article', 'cel up');
+  const media = el('div', 'cel-media');
+  if (isUrl(s.flier)) {
+    const img = document.createElement('img');
+    img.src = s.flier; img.alt = s.name + ' flier'; img.loading = 'lazy';
+    img.onerror = () => { img.remove(); media.textContent = '📅'; };
+    media.appendChild(img);
+  } else { media.textContent = '📅'; }
+  const body = el('div', 'cel-body');
+  body.append(
+    el('p', 'cel-tag', s.convention ? 'Convention' : 'Special programme'),
+    el('h3', null, s.name),
+    el('p', 'cel-date', lagos(s.ts, { weekday: 'long', day: 'numeric', month: 'long' }) + ', ' + t12(s.hm)),
+    el('p', 'meta', (s.branchText || 'All branches') + (s.place ? ' · ' + s.place : '')));
+  const a = el('div', 'acts');
+  if (s.convention) add(a, 'Register', CONFIG.registerUrl, 'primary');
+  add(a, 'Watch live', s.stream);
+  add(a, 'Map', s.map);
+  if (a.children.length) body.appendChild(a);
+  card.append(media, body);
+  return card;
+}
+function noteCard(n) {
+  const c = el('article', 'nt');
+  c.appendChild(el('p', 'when', [fmtDate(n.date), n.programme, n.branchText].filter(Boolean).join(' · ')));
+  c.appendChild(el('h3', null, n.title || n.programme || 'Message'));
+  if (n.preacher) c.appendChild(el('p', 'by', 'Shared by ' + n.preacher));
+  if (n.scripture) c.appendChild(el('p', 'ref', n.scripture));
+  if (n.summary) c.appendChild(el('p', 'sum', n.summary));
+  if (n.takeaways.length) {
+    const d = el('details');
+    const ul = el('ul');
+    n.takeaways.forEach((t) => ul.appendChild(el('li', null, t)));
+    d.append(el('summary', null, 'Key takeaways'), ul);
+    c.appendChild(d);
+  }
+  const a = el('div', 'acts');
+  add(a, 'Watch or listen', n.media, 'primary');
+  add(a, 'Notes', n.notesUrl);
+  if (a.children.length) c.appendChild(a);
+  return c;
+}
+function say(box, text) { box.textContent = ''; box.appendChild(el('p', 'note', text)); }
+
+// ----- Sections -----
+function renderPanel() {
+  $('audChips').querySelectorAll('.chip').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.key === sel.aud)));
+  const a = CHURCH.audiences.find((x) => x.key === sel.aud);
+  const box = $('forYou');
+  box.textContent = '';
+  const cta = el('div', 'cta');
+  a.links.forEach(([label, key], i) => cta.appendChild(linkBtn(label, LINKS[key], i === 0 ? 'primary' : '')));
+  box.append(el('h3', null, a.title), el('p', null, a.text), cta);
+}
+function renderWeek() {
+  const box = $('weekList');
+  const br = BR.find((b) => b.key === sel.branch);
+  $('weekIntro').textContent = 'What is on in the next seven days' + (br ? ' at ' + br.label : '') + '.';
+  if (SVC === null) return say(box, 'Loading this week’s programmes...');
+  if (SVC === 'error') return say(box, 'We couldn’t load this week’s programmes right now. Our weekly rhythm is below.');
+  const now = Date.now();
+  const rows = SVC.filter((s) => visible(s) && s.ts + 3 * 3600e3 >= now && s.ts < now + 7 * DAY);
+  if (!rows.length) return say(box, 'Nothing is listed for the next seven days for your choice yet. See our weekly rhythm below.');
+  const ul = el('ul', 'week');
+  rows.forEach((s) => ul.appendChild(progRow(s)));
+  box.textContent = '';
+  box.appendChild(ul);
+}
+function renderNext() {
+  const box = $('nextUp');
+  const now = Date.now();
+  const s = Array.isArray(SVC) ? SVC.find((x) => visible(x) && x.ts > now) : null;
+  if (!s) { box.hidden = true; return; }
+  const m = Math.max(1, Math.round((s.ts - now) / 60000));
+  const when = m >= 2880 ? Math.floor(m / 1440) + ' days' : m >= 60 ? Math.floor(m / 60) + ' h ' + (m % 60) + ' min' : m + ' min';
+  box.textContent = '';
+  box.append('Next: ', el('b', null, s.name), ' in ', el('b', null, when));
+  box.hidden = false;
+}
+function renderRhythm() {
+  const ul = $('rhythm');
+  ul.textContent = '';
+  CHURCH.rhythm.filter((r) => sel.branch === 'all' || !r.branch || r.branch === sel.branch).forEach((r) => {
+    const li = el('li');
+    li.append(el('b', null, r.day), el('span', null, [r.name, r.where, r.time].filter(Boolean).join(' · ')));
+    ul.appendChild(li);
+  });
+}
+function renderNotes() {
+  const box = $('notesList');
+  if (NOTES === null) return say(box, 'Loading...');
+  if (NOTES === 'error') return say(box, 'Notes from our meetings will be posted here soon.');
+  const rows = NOTES.filter(visible).slice(0, 3);
+  if (!rows.length) return say(box, 'No notes for your choice yet. Check back after the next meeting.');
+  box.textContent = '';
+  rows.forEach((n) => box.appendChild(noteCard(n)));
+}
+function renderUp() {
+  const box = $('upList');
+  if (SVC === null) return say(box, 'Loading...');
+  if (SVC === 'error') return say(box, 'We couldn’t load upcoming programmes right now.');
+  const t = Date.now() + 7 * DAY;
+  const rows = SVC.filter((s) => visible(s) && s.ts >= t && (s.convention || s.kind === 'special' || s.flier)).slice(0, 6);
+  if (!rows.length) return say(box, 'No special programmes are listed yet. Check back soon.');
+  box.textContent = '';
+  rows.forEach((s) => box.appendChild(upCard(s)));
+}
+function renderAll() { renderPanel(); renderWeek(); renderNext(); renderRhythm(); renderNotes(); renderGallery(); renderUp(); }
+
+// ----- Load -----
+async function loadServices() {
+  const from = new Date(Date.now() + 3600e3).toISOString().slice(0, 10);
+  const to = new Date(Date.now() + 3600e3 + 90 * DAY).toISOString().slice(0, 10);
+  try {
+    const res = await fetch(`${REST}/services?select=*&service_date=gte.${from}&service_date=lte.${to}&order=service_date.asc,start_time.asc&limit=120`, { headers: AUTH });
+    if (!res.ok) throw new Error(String(res.status));
+    SVC = (await res.json()).map(svcOf).filter((s) => s.ts).sort((a, b) => a.ts - b.ts);
+  } catch (e) { console.error('Programmes unavailable', e); SVC = 'error'; }
+  renderWeek(); renderNext(); renderUp();
+}
+async function loadNotes() {
+  try {
+    const res = await fetch(`${REST}/session_notes?select=*&is_published=eq.true&order=session_date.desc&limit=12`, { headers: AUTH });
+    if (!res.ok) throw new Error(String(res.status));
+    NOTES = (await res.json()).map(noteOf);
+  } catch (e) { console.error('Meeting notes unavailable', e); NOTES = 'error'; }
+  renderNotes();
+}
+
+// ----- Gallery (approved photos from services, newest first, grouped by month) -----
+let PHOTOS = null;   // null = loading, 'error' = failed, otherwise an array
+let galleryShown = 12;
+let lbList = [];
+let lbIndex = 0;
+const lb = $('lightbox');
+const closeLb = () => (typeof lb.close === 'function' ? lb.close() : lb.removeAttribute('open'));
+
+const fmtL = (raw, o) => {
+  const t = Date.parse(raw);
+  return t ? new Date(t).toLocaleDateString('en-GB', Object.assign({ timeZone: 'Africa/Lagos' }, o)) : '';
+};
+const shortDate = (raw) => fmtL(raw, { day: 'numeric', month: 'short', year: 'numeric' });
+const longDate = (raw) => fmtL(raw, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+const monthLabel = (raw) => fmtL(raw, { month: 'long', year: 'numeric' });
+
+// ----- Reactions (need photo_reactions.sql; hidden until it is installed) -----
+const REACTIONS = [['love', '❤️', 'Love'], ['pray', '🙏', 'Praying'], ['praise', '🙌', 'Praise God'], ['fire', '🔥', 'On fire'], ['smile', '😊', 'Joy']];
+const REACT = new Map();   // photo key -> { counts, mine }
+let REACT_OK = false;
+let VOTER = null;
+const jsonHeaders = () => Object.assign({ 'Content-Type': 'application/json' }, AUTH);
+const reactOf = (k) => REACT.get(k) || { counts: {}, mine: null };
+const reactTotal = (k) => Object.values(reactOf(k).counts).reduce((a, b) => a + b, 0);
+function topEmoji(k) {
+  const c = reactOf(k).counts;
+  return REACTIONS.slice().sort((a, b) => (c[b[0]] || 0) - (c[a[0]] || 0))[0][1];
+}
+function voterId() {
+  if (VOTER) return VOTER;
+  let v = store(() => localStorage.getItem('voter'));
+  if (!v || !/^[a-f0-9]{16,64}$/.test(v)) {
+    const a = new Uint8Array(16);
+    crypto.getRandomValues(a);
+    v = Array.from(a, (b) => b.toString(16).padStart(2, '0')).join('');
+    store(() => localStorage.setItem('voter', v));
+  }
+  VOTER = v;
+  return v;
+}
+async function loadReactions() {
+  const keys = (Array.isArray(PHOTOS) ? PHOTOS : []).map((p) => p.key).filter(Boolean).slice(0, 100);
+  if (!keys.length) return;
+  try {
+    const res = await fetch(`${REST}/rpc/photo_reactions`, {
+      method: 'POST', headers: jsonHeaders(), body: JSON.stringify({ p_keys: keys, p_voter: voterId() }),
+    });
+    if (!res.ok) throw new Error(String(res.status));
+    REACT_OK = true;
+    (await res.json()).forEach((r) => {
+      const o = REACT.get(r.photo_key) || { counts: {}, mine: null };
+      o.counts[r.emoji] = Number(r.n);
+      if (r.mine) o.mine = r.emoji;
+      REACT.set(r.photo_key, o);
+    });
+  } catch (e) { console.error('Reactions unavailable', e); }
+  renderGallery();
+}
+async function react(p, k) {
+  const cur = reactOf(p.key);
+  const next = cur.mine === k ? '' : k;
+  const counts = Object.assign({}, cur.counts);   // show the change straight away
+  if (cur.mine) counts[cur.mine] = Math.max(0, (counts[cur.mine] || 0) - 1);
+  if (next) counts[next] = (counts[next] || 0) + 1;
+  REACT.set(p.key, { counts, mine: next || null });
+  renderReactBar(); renderGallery();
+  try {
+    const res = await fetch(`${REST}/rpc/react_to_photo`, {
+      method: 'POST', headers: jsonHeaders(), body: JSON.stringify({ p_key: p.key, p_voter: voterId(), p_emoji: next }),
+    });
+    if (!res.ok) throw new Error(String(res.status));
+    const d = await res.json();
+    REACT.set(p.key, { counts: d.counts || {}, mine: d.mine || null });
+  } catch (e) { console.error('Reaction not saved', e); REACT.set(p.key, cur); }
+  renderReactBar(); renderGallery();
+}
+function renderReactBar() {
+  const bar = $('lbReact');
+  const p = lbList[lbIndex];
+  bar.textContent = '';
+  if (!REACT_OK || !p || !p.key) return;
+  const r = reactOf(p.key);
+  REACTIONS.forEach(([k, emoji, label], i) => {
+    const n = r.counts[k] || 0;
+    const b = el('button', 'lb-r', emoji + (n ? ' ' + n : ''));
+    b.type = 'button';
+    b.setAttribute('aria-pressed', String(r.mine === k));
+    b.setAttribute('aria-label', label + (n ? ', ' + n : ''));
+    b.addEventListener('click', () => react(p, k).then(() => { const x = bar.children[i]; if (x) x.focus(); }));
+    bar.appendChild(b);
+  });
+}
+
+function photoOf(r, past) {
+  const sv = past.get(String(r.service_id || ''));
+  const bt = sv ? sv.branch : r.branch;
+  const url = String(pick(r, ['photo_url', 'url', 'image_url']));
+  const kp = url.split('/object/public/');
+  const when = sv ? sv.service_date : pick(r, ['service_date', 'created_at']);
+  return {
+    url, key: kp.length === 2 && kp[1].length <= 300 ? kp[1] : '',
+    caption: String(pick(r, ['caption'])),
+    when, ts: Date.parse(when) || 0,
+    program: sv ? String(sv.name || '') : String(pick(r, ['service_name', 'programme'])),
+    branchText: String(bt || ''), branch: branchOf(bt),
+    arm: sv ? (sv.arm || null) : (r.arm || null),
+  };
+}
+function openPhoto(i) {
+  lbIndex = (i + lbList.length) % lbList.length;
+  const p = lbList[lbIndex];
+  const img = $('lbImg');
+  img.src = p.url;
+  img.alt = p.caption || p.program || 'Photo from a service';
+  const line = [p.program, p.branchText, p.when ? longDate(p.when) : ''].filter(Boolean).join(' · ');
+  $('lbCap').textContent = [p.caption, line].filter(Boolean).join(' — ');
+  renderReactBar();
+  if (!lb.open) (typeof lb.showModal === 'function' ? lb.showModal() : lb.setAttribute('open', ''));
+}
+function renderGallery() {
+  const grid = $('galleryGrid');
+  const more = $('galleryMore');
+  const br = BR.find((b) => b.key === sel.branch);
+  $('galleryIntro').textContent = 'A look back at our services' + (br ? ' at ' + br.label : ' across the branches') + '.';
+  more.hidden = true;
+  if (PHOTOS === null) return say(grid, 'Loading photos...');
+  // Photos from children's programmes are never shown on the public page.
+  lbList = Array.isArray(PHOTOS)
+    ? PHOTOS.filter((p) => p.arm !== 'children' && (sel.branch === 'all' || !p.branch || p.branch === sel.branch)).sort((a, b) => b.ts - a.ts)
+    : [];
+  if (!lbList.length) return say(grid, 'Photos from our services will appear here soon.');
+  grid.textContent = '';
+  let month = null;
+  lbList.slice(0, galleryShown).forEach((p, i) => {
+    const m = p.ts ? monthLabel(p.when) : 'More photos';
+    if (m !== month) { month = m; grid.appendChild(el('h3', 'g-month', m)); }
+    const b = el('button', 'g-item');
+    b.type = 'button';
+    const img = document.createElement('img');
+    img.src = p.url; img.loading = 'lazy'; img.alt = p.caption || p.program || 'Photo from a service';
+    img.onerror = () => b.remove();
+    b.appendChild(img);
+    const cap = [shortDate(p.when), p.branchText].filter(Boolean).join(' · ');
+    if (cap) b.appendChild(el('span', 'g-cap', cap));
+    if (REACT_OK && p.key && reactTotal(p.key)) b.appendChild(el('span', 'g-react', topEmoji(p.key) + ' ' + reactTotal(p.key)));
+    b.addEventListener('click', () => openPhoto(i));
+    grid.appendChild(b);
+  });
+  more.hidden = lbList.length <= galleryShown;
+}
+async function loadGallery() {
+  const today = new Date(Date.now() + 3600e3).toISOString().slice(0, 10);
+  const past = new Map();
+  try {
+    const r = await fetch(`${REST}/services?select=*&service_date=lte.${today}&order=service_date.desc&limit=300`, { headers: AUTH });
+    if (r.ok) (await r.json()).forEach((s) => past.set(String(s.id), s));
+  } catch (e) { console.error('Past programmes unavailable', e); }
+  try {
+    const res = await fetch(`${REST}/rpc/get_approved_media`, {
+      method: 'POST', headers: jsonHeaders(), body: JSON.stringify({ p_limit: 60 }),
+    });
+    if (!res.ok) throw new Error(String(res.status));
+    PHOTOS = (await res.json()).map((r) => photoOf(r, past)).filter((p) => isUrl(p.url));
+  } catch (e) { console.error('Gallery unavailable', e); PHOTOS = 'error'; }
+  renderGallery();
+  loadReactions();
+}
+$('galleryMore').addEventListener('click', () => { galleryShown += 12; renderGallery(); });
+lb.querySelector('.lb-x').addEventListener('click', closeLb);
+lb.querySelector('.lb-prev').addEventListener('click', () => openPhoto(lbIndex - 1));
+lb.querySelector('.lb-next').addEventListener('click', () => openPhoto(lbIndex + 1));
+lb.addEventListener('click', (e) => { if (e.target === lb) closeLb(); });
+lb.addEventListener('keydown', (e) => {
+  if (e.key === 'ArrowLeft') openPhoto(lbIndex - 1);
+  if (e.key === 'ArrowRight') openPhoto(lbIndex + 1);
+});
+
+// ----- Make the journey: checklist and replies (replies need journey_replies.sql) -----
+const PLAN = [
+  ['plans', 'Make your plans', 'Clear your diary and let family, school or work know you will be away from 26 to 28 December.'],
+  ['transport', 'Sort your transportation', 'Decide how you will get to the venue and who you will travel with.'],
+  ['luggage', 'Prepare your luggage', 'Pack for 72 hours. Bring your Bible and a notebook.'],
+  ['cost', 'Count the cost', 'Add up transport, feeding and anything else you will need, and set it aside now. (Luke 14:28)'],
+];
+let planDone = store(() => JSON.parse(localStorage.getItem('plan') || '[]'));
+if (!Array.isArray(planDone)) planDone = [];
+function planProgress() {
+  const n = PLAN.filter(([k]) => planDone.includes(k)).length;
+  $('planProg').textContent = n + ' of ' + PLAN.length + ' ready';
+  $('planBar').style.width = (n / PLAN.length * 100) + '%';
+  $('planDone').hidden = n < PLAN.length;
+}
+PLAN.forEach(([key, title, hint]) => {
+  const li = el('li');
+  const label = document.createElement('label');
+  const box = document.createElement('input');
+  box.type = 'checkbox';
+  box.checked = planDone.includes(key);
+  box.addEventListener('change', () => {
+    planDone = box.checked ? planDone.concat(key) : planDone.filter((k) => k !== key);
+    store(() => localStorage.setItem('plan', JSON.stringify(planDone)));
+    planProgress();
+  });
+  label.append(box, el('strong', null, title), el('span', null, hint));
+  li.appendChild(label);
+  $('planList').appendChild(li);
+});
+planProgress();
+
+const MODE_TEXT = { bus: 'travelling by bus or bike', car: 'driving', lift: 'travelling with friends or family',
+                    church: 'travelling with group transport', near: 'lives close by' };
+function renderJourney(data) {
+  const n = Number(data.replies) || 0;
+  const p = Number(data.places) || 0;
+  const st = $('jrStats');
+  st.textContent = '';
+  if (n) {
+    const parts = [el('b', null, String(n)), n === 1 ? ' person has replied' : ' people have replied'];
+    if (p > 1) parts.push(', from ', el('b', null, String(p)), ' places');
+    parts.push('.');
+    st.append(...parts);
+  } else { st.textContent = 'Be the first to tell us how you are travelling.'; }
+  const list = $('jrList');
+  list.textContent = '';
+  (data.items || []).forEach((r) => {
+    const li = el('li', 'jr-item');
+    const head = el('div');
+    head.append(el('strong', null, String(r.name)), el('span', null, ' from ' + r.place + ' · ' + (MODE_TEXT[r.mode] || '')));
+    li.appendChild(head);
+    if (r.message) li.appendChild(el('p', null, '“' + r.message + '”'));
+    list.appendChild(li);
+  });
+}
+async function loadJourney() {
+  try {
+    const res = await fetch(`${REST}/rpc/journey_board`, { method: 'POST', headers: jsonHeaders(), body: JSON.stringify({ p_limit: 12 }) });
+    if (!res.ok) throw new Error(String(res.status));
+    renderJourney(await res.json());
+  } catch (e) {
+    console.error('Replies unavailable', e);
+    $('jrGrid').hidden = true;
+    $('jrSoon').hidden = false;
+  }
+}
+const jrSay = (text, bad) => { $('jrNote').textContent = text; $('jrNote').classList.toggle('bad', !!bad); };
+$('jrForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  jrSay('');
+  const f = e.target;
+  if (f.website.value) return;   // bots fill the hidden field, people never see it
+  const name = f.jname.value.trim();
+  const place = f.jplace.value.trim();
+  const mode = f.jmode.value;
+  const msg = f.jmsg.value.trim();
+  if (!name) { jrSay('Please add your first name.', true); f.jname.focus(); return; }
+  if (place.length < 2) { jrSay('Please tell us where you are coming from.', true); f.jplace.focus(); return; }
+  if (!mode) { jrSay('Please choose how you will travel.', true); f.jmode.focus(); return; }
+  if (NO_LINKS.test(name + ' ' + place + ' ' + msg) || /@|\d{7,}/.test(name + ' ' + place + ' ' + msg)) {
+    jrSay('Please leave out links, @handles and phone numbers.', true); return;
+  }
+  const last = Number(store(() => localStorage.getItem('jrAt')) || 0);
+  if (Date.now() - last < WISH_GAP_MS) { jrSay('Please wait a few seconds before sending another reply.', true); return; }
+  const btn = $('jrBtn');
+  btn.disabled = true;
+  btn.textContent = 'Sending...';
+  try {
+    const res = await fetch(`${REST}/rpc/submit_journey_reply`, {
+      method: 'POST', headers: jsonHeaders(),
+      body: JSON.stringify({ p_name: name, p_place: place, p_mode: mode, p_message: msg, p_voter: voterId() }),
+    });
+    if (!res.ok) throw new Error(String(res.status));
+    store(() => localStorage.setItem('jrAt', String(Date.now())));
+    f.jmsg.value = '';
+    jrSay('Thank you! Your reply will appear here after a quick check.', false);
+  } catch (err) {
+    console.error('Reply failed', err);
+    jrSay('We could not send your reply. Check your connection and try again.', true);
+  } finally {
+    btn.disabled = false;
+    btn.textContent = 'Send my reply';
+  }
+});
+
+// ----- Start -----
+CHURCH.audiences.forEach((a) => {
+  const b = el('button', 'chip', a.label);
+  b.type = 'button'; b.dataset.key = a.key;
+  b.addEventListener('click', () => { sel.aud = a.key; save(); renderAll(); });
+  $('audChips').appendChild(b);
+});
+const bsel = $('branchSel');
+[['all', 'All branches']].concat(BR.map((b) => [b.key, b.label])).forEach(([v, t]) => {
+  const o = el('option', null, t); o.value = v; bsel.appendChild(o);
+});
+bsel.value = sel.branch;
+bsel.addEventListener('change', () => { sel.branch = bsel.value; save(); renderAll(); });
+renderAll();
+loadServices();
+loadNotes();
+loadGallery();
+loadJourney();
+setInterval(renderNext, 30000);
+</script>
+</body>
+</html>

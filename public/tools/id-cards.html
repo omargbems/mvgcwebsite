@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>New Wine ID cards</title>
+<link rel="stylesheet" href="/assets/css/id-cards.css">
+</head>
+<body>
+<div class="ui">
+  <h1>New Wine ID cards</h1>
+  <p>Prints A6 badges, four to an A4 page, ready to cut and put in lanyard sleeves. Everything happens in this browser tab. Your file is not uploaded anywhere.</p>
+  <ol>
+    <li>In Supabase, open the SQL editor and run: <code>select reg_no, full_name, departments, convention_days from guest_registrations order by reg_no;</code> then choose Export, CSV.</li>
+    <li>Choose that file below. The cards appear on the page.</li>
+    <li>Check a few names, then press Print. In the print window choose A4, scale 100% (not "fit to page") and turn on background graphics.</li>
+  </ol>
+  <div class="bar">
+    <label class="btn primary" for="file">Choose guest CSV</label>
+    <input id="file" type="file" accept=".csv,text/csv" hidden>
+    <button class="btn" id="sampleBtn" type="button">Show sample cards</button>
+    <button class="btn" id="printBtn" type="button">Print</button>
+  </div>
+  <p id="status" role="status">Showing sample cards. Choose your CSV to make the real ones.</p>
+  <p class="note">The CSV needs these columns: reg_no, full_name. Optional: departments (people serving on a team get a Volunteer label) and convention_days (the days they registered for, such as 26, 27, 28). Keep the file private. It holds names.</p>
+</div>
+<div class="pages" id="pages"></div>
+
+<script src="/assets/js/vendor/qrcode.js"></script>
+<script src="/assets/js/id-cards.js"></script></body>
+</html>

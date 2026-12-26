@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1E130C">
+<title>Mountain of Victory Gospel Church: Operation PUSH 2026</title>
+<meta name="description" content="72 hours with God. Operation PUSH 2026, December 26 to 28, at the Church Auditorium. Register, join the community and get the app.">
+
+<!-- What people see when this page is shared on WhatsApp.
+     Replace YOUR-SITE with your real Netlify address. -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Operation PUSH 2026: 72 hours with God">
+<meta property="og:description" content="December 26 to 28 at the Church Auditorium. Pray until something happens. Register now.">
+<meta property="og:image" content="https://YOUR-SITE.netlify.app/push2026-flyer.jpg">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --umber: #1E130C;     /* page */
+    --coal: #2B1B11;      /* raised panels */
+    --ember: #FF7A1A;     /* actions */
+    --gold: #FFC93C;      /* the countdown, numerals */
+    --text: #F6EDE3;
+    --muted: #C2B1A2;
+    --line: rgba(246, 237, 227, .16);
+    --display: "Bricolage Grotesque", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html { scroll-padding-top: 72px; scroll-behavior: smooth; }
+  body { margin: 0; background: var(--umber); color: var(--text); line-height: 1.55; font-size: 1.02rem;
+         font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  a { color: inherit; }
+  :is(a, button, summary):focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding-left: 16px; padding-right: 16px; }
+  .skip { position: absolute; left: -999px; top: 8px; background: var(--gold); color: var(--umber);
+          padding: 8px 12px; border-radius: 8px; z-index: 30; }
+  .skip:focus { left: 8px; }
+
+  /* ---------- Top bar ---------- */
+  .top { position: sticky; top: 0; z-index: 20; background: rgba(30, 19, 12, .94);
+         backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+  .bar { display: flex; align-items: center; gap: 20px; min-height: 60px; }
+  .brand { font-family: var(--display); font-weight: 800; text-decoration: none; letter-spacing: -0.01em; margin-right: auto; }
+  .brand .short { display: none; }
+  .links { display: none; gap: 22px; }
+  .links a { text-decoration: none; color: var(--muted); font-weight: 600; }
+  .links a:hover { color: var(--text); }
+  @media (min-width: 720px) { .links { display: flex; } }
+  @media (max-width: 479px) { .brand .full { display: none; } .brand .short { display: inline; font-size: 1.15rem; } }
+
+  /* ---------- Buttons ---------- */
+  .btn { display: inline-block; padding: 13px 20px; font: inherit; font-weight: 700; text-align: center;
+         text-decoration: none; border-radius: 10px; cursor: pointer;
+         color: var(--text); background: transparent; border: 1.5px solid rgba(246, 237, 227, .4); }
+  .btn.primary { background: var(--ember); border-color: var(--ember); color: #1E0E03; }
+  .btn.small { padding: 9px 16px; }
+  .btn:hover { border-color: var(--gold); }
+  .btn.primary:hover { background: #FF8D3A; }
+
+  /* ---------- Hero ---------- */
+  .hero { display: grid; gap: 32px; padding-top: 36px; padding-bottom: 56px; align-items: center; }
+  @media (min-width: 860px) { .hero { grid-template-columns: 1.05fr .95fr; gap: 56px; padding-top: 56px; padding-bottom: 72px; } }
+  .hero h1 { font-family: var(--display); font-weight: 800; letter-spacing: -0.025em; line-height: 1.02;
+             font-size: clamp(2.4rem, 8.5vw, 4.3rem); margin: 0 0 16px; }
+  .lede { margin: 0; max-width: 46ch; color: var(--muted); font-size: 1.1rem; }
+  .count { display: flex; gap: 22px; margin: 28px 0 0; }
+  .count b { display: block; font-family: var(--display); font-weight: 800; line-height: 1;
+             font-size: clamp(2.1rem, 9vw, 3.4rem); color: var(--gold); font-variant-numeric: tabular-nums; }
+  .count span { color: var(--muted); font-size: .88rem; }
+  .count-note { margin: 28px 0 0; font-family: var(--display); font-weight: 700; font-size: 1.5rem; color: var(--gold); }
+  .cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+  .flyer { margin: 0; }
+  .flyer img { display: block; width: 100%; height: auto; border-radius: 6px;
+               box-shadow: 0 24px 70px rgba(255, 122, 26, .28); }
+
+  /* ---------- Sections ---------- */
+  .block { padding: 56px 0; border-top: 1px solid var(--line); }
+  .block h2 { font-family: var(--display); font-weight: 800; letter-spacing: -0.02em; line-height: 1.1;
+              font-size: clamp(1.8rem, 5.5vw, 2.5rem); margin: 0 0 10px; }
+  .intro { margin: 0; max-width: 56ch; color: var(--muted); }
+
+  /* How to join: a real sequence, so numbered */
+  .steps { list-style: none; margin: 30px 0 0; padding: 0; counter-reset: step; }
+  .steps li { counter-increment: step; display: grid; grid-template-columns: 52px 1fr; column-gap: 16px;
+              padding: 22px 0; border-top: 1px solid var(--line); }
+  .steps li::before { content: counter(step); grid-row: span 3; font-family: var(--display); font-weight: 800;
+                      font-size: 2.8rem; line-height: 1; color: var(--gold); }
+  .steps h3 { margin: 0; font-family: var(--display); font-weight: 700; font-size: 1.25rem; }
+  .steps p { margin: 2px 0 0; color: var(--muted); max-width: 52ch; }
+  .steps .btn { justify-self: start; margin-top: 12px; }
+
+  /* Celebrations */
+  .cels { display: grid; gap: 18px; margin-top: 28px; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); }
+  .cel { background: var(--coal); border-radius: 12px; overflow: hidden; display: grid; align-content: start; }
+  .cel-media { aspect-ratio: 4 / 3; display: grid; place-items: center; font-size: 3.2rem;
+               background: #3A2415; overflow: hidden; }
+  .cel-media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .cel-body { padding: 16px 18px 20px; }
+  .cel-body h3 { margin: 0 0 6px; font-family: var(--display); font-weight: 700; font-size: 1.2rem; line-height: 1.2; }
+  .cel-tag { margin: 0 0 6px; color: var(--gold); font-weight: 600; font-size: .9rem; }
+  .cel-msg { margin: 0; color: var(--muted); display: -webkit-box; -webkit-line-clamp: 5; -webkit-box-orient: vertical; overflow: hidden; }
+  .cel-date { margin: 10px 0 0; font-size: .88rem; color: var(--muted); }
+  .cel.feature { grid-column: 1 / -1; }
+  @media (min-width: 760px) {
+    .cel.feature { grid-template-columns: 1.1fr 1fr; align-items: stretch; }
+    .cel.feature .cel-media { aspect-ratio: auto; min-height: 280px; }
+    .cel.feature .cel-body { padding: 28px; align-self: center; }
+    .cel.feature h3 { font-size: 1.7rem; }
+    .cel.feature .cel-msg { -webkit-line-clamp: 8; font-size: 1.05rem; }
+  }
+  .note { color: var(--muted); margin: 28px 0 0; }
+
+  /* App */
+  .feat { list-style: none; margin: 28px 0 0; padding: 0; display: grid; gap: 18px 36px;
+          grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+  .feat strong { display: block; font-family: var(--display); font-weight: 700; font-size: 1.08rem; }
+  .feat span { color: var(--muted); }
+  .get { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+  details { margin-top: 22px; border-top: 1px solid var(--line); padding-top: 14px; max-width: 62ch; }
+  details + details { margin-top: 10px; }
+  summary { cursor: pointer; font-weight: 600; }
+  details p, details ol { color: var(--muted); margin: 10px 0 0; }
+  details ol { padding-left: 20px; }
+
+  /* Follow + contact */
+  .follow { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+  .phones { list-style: none; margin: 24px 0 0; padding: 0; display: grid; gap: 14px; max-width: 520px; }
+  .phones li { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 16px; padding-top: 14px; border-top: 1px solid var(--line); }
+  .phones .num { font-family: var(--display); font-weight: 700; font-size: 1.25rem; margin-right: auto; }
+  .venue { margin: 22px 0 0; }
+  footer { border-top: 1px solid var(--line); padding: 28px 0 44px; color: var(--muted); font-size: .92rem; }
+  footer p { margin: 0 0 6px; }
+  /* Wishes under each celebration */
+  .wishes { margin-top: 18px; padding-top: 12px; border-top: 1px solid var(--line); max-width: none; }
+  .wishes summary { color: var(--gold); }
+  .wish-list { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 10px; max-height: 260px; overflow-y: auto; }
+  .wish strong { display: block; font-size: .95rem; }
+  .wish p { margin: 2px 0 0; color: var(--muted); }
+  .wish-form { display: grid; gap: 8px; margin-top: 14px; }
+  .wish-form input, .wish-form textarea { width: 100%; padding: 11px 12px; font: inherit; color: var(--text);
+        background: var(--umber); border: 1.5px solid var(--line); border-radius: 10px; }
+  .wish-form textarea { resize: vertical; }
+  .wish-form .btn { justify-self: start; }
+  .wish-note { margin: 0; min-height: 1.2em; color: var(--gold); }
+  .wish-note.bad { color: #FF9A8A; }
+  .wish-hp { position: absolute; left: -9999px; }
+  /* Ministers sliders */
+  .min-group { margin-top: 36px; }
+  .min-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .min-head h3 { margin: 0; font-family: var(--display); font-weight: 700; font-size: 1.35rem; color: var(--gold); }
+  .min-nav { display: flex; gap: 8px; }
+  .min-nav button { width: 44px; height: 44px; border-radius: 50%; font-size: 1.2rem; line-height: 1; cursor: pointer;
+                    color: var(--text); background: transparent; border: 1.5px solid rgba(246, 237, 227, .4); }
+  .min-nav button:hover { border-color: var(--gold); color: var(--gold); }
+  .min-track { display: flex; gap: 16px; margin-top: 18px; padding-bottom: 8px; overflow-x: auto;
+               scroll-snap-type: x mandatory; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  .min-track::-webkit-scrollbar { display: none; }
+  .min-card { flex: 0 0 min(260px, 74vw); scroll-snap-align: start; background: var(--coal); border-radius: 12px; overflow: hidden; }
+  .min-photo { aspect-ratio: 4 / 5; display: grid; place-items: center; background: #3A2415; overflow: hidden; }
+  .min-photo img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
+  .min-badge { font-family: var(--display); font-weight: 800; font-size: 3.4rem; color: var(--gold); letter-spacing: .02em; }
+  .min-body { padding: 14px 16px 18px; }
+  .min-tag { margin: 0 0 4px; color: var(--gold); font-weight: 600; font-size: .85rem; letter-spacing: .06em; text-transform: uppercase; }
+  .min-body h4 { margin: 0; font-family: var(--display); font-weight: 700; font-size: 1.15rem; line-height: 1.25; }
+  .min-sub { margin: 4px 0 0; color: var(--muted); font-size: .95rem; }
+  .min-topic { margin: 10px 0 0; padding-top: 10px; border-top: 1px solid var(--line); font-size: .92rem; }
+  .min-topic span { display: block; color: var(--muted); }
+  /* Live numbers strip */
+  .stats { border-top: 1px solid var(--line); padding: 36px 0; }
+  .stats-row { display: flex; flex-wrap: wrap; gap: 28px 64px; }
+  .stat b { display: block; font-family: var(--display); font-weight: 800; line-height: 1;
+            font-size: clamp(2.4rem, 9vw, 3.6rem); color: var(--gold); font-variant-numeric: tabular-nums; }
+  .stat span { color: var(--muted); font-size: .95rem; }
+  /* Read more / Show less on celebration messages */
+  .cel .cel-msg.open, .cel.feature .cel-msg.open { display: block; -webkit-line-clamp: unset; overflow: visible; }
+  .more-btn { margin: 8px 0 0; padding: 4px 0; font: inherit; font-weight: 700; color: var(--ember);
+              background: none; border: 0; cursor: pointer; }
+  .more-btn:hover { color: var(--gold); text-decoration: underline; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#join">Skip to how to join</a>
+
+<header class="top">
+  <div class="wrap bar">
+    <a class="brand" href="#top"><span class="full">Mountain of Victory Gospel Church</span><span class="short">MVGC</span></a>
+    <nav class="links" aria-label="Page sections">
+      <a href="#celebrations">Celebrations</a>
+      <a href="#ministers">Ministers</a>
+      <a href="#app">The app</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a class="btn primary small js-register" href="register.html">Register</a>
+  </div>
+</header>
+
+<main id="top">
+  <section class="wrap hero">
+    <div>
+      <h1>72 hours with God. A generation on fire.</h1>
+      <p class="lede">Operation PUSH 2026 is our national youth retreat. Join us at the Church Auditorium from December 26 to 28 and pray until something happens.</p>
+
+      <div class="count" id="count" aria-label="Time until Operation PUSH 2026 begins">
+        <div><b id="cd-d">--</b><span>days</span></div>
+        <div><b id="cd-h">--</b><span>hours</span></div>
+        <div><b id="cd-m">--</b><span>minutes</span></div>
+        <div><b id="cd-s">--</b><span>seconds</span></div>
+      </div>
+      <p class="count-note" id="countNote" hidden></p>
+
+      <div class="cta">
+        <a class="btn primary js-register" href="register.html">Register for Operation PUSH</a>
+        <a class="btn" href="#app">Get the app</a>
+      </div>
+    </div>
+    <figure class="flyer">
+      <img src="push2026-flyer.jpg" width="596" height="742" fetchpriority="high"
+           alt="Operation PUSH 2026 flyer: 72 hours with God, Pray until something happen. 26th to 28th December 2026, Church Auditorium.">
+    </figure>
+  </section>
+
+  <section class="stats" id="stats" hidden>
+    <div class="wrap stats-row">
+      <div class="stat" id="stRegWrap" hidden><b id="stReg">--</b><span>Registered for Operation PUSH</span></div>
+      <div class="stat" id="stEvtWrap" hidden><b id="stEvt">--</b><span>Events tracked</span></div>
+    </div>
+  </section>
+
+  <section class="block" id="join">
+    <div class="wrap">
+      <h2>How to be part of it</h2>
+      <p class="intro">Three quick steps. Do them in any order, but do all three.</p>
+      <ol class="steps">
+        <li>
+          <h3>Register</h3>
+          <p>It takes about a minute and it’s open to everyone, members and guests.</p>
+          <a class="btn primary small js-register" href="register.html">Register now</a>
+        </li>
+        <li>
+          <h3>Join the community</h3>
+          <p>Get daily prayer points, updates and the schedule on WhatsApp.</p>
+          <a class="btn small js-wa" href="#" target="_blank" rel="noopener">Join the WhatsApp community</a>
+        </li>
+        <li>
+          <h3>Get the app</h3>
+          <p>Programme alarms, attendance, the Bible quiz and the countdown, all on your phone.</p>
+          <a class="btn small" href="#app">See how to install it</a>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="block" id="celebrations">
+    <div class="wrap">
+      <h2>Celebrations</h2>
+      <p class="intro">Birthdays, anniversaries and winners. When one of us has something to celebrate, we celebrate together.</p>
+      <div class="cels" id="cels"><p class="note">Loading celebrations...</p></div>
+    </div>
+  </section>
+
+  <section class="block" id="ministers" hidden>
+    <div class="wrap">
+      <h2>Our Ministers</h2>
+      <p class="intro">The men and women of God who will minister at Operation PUSH 2026, from our own house and from afar.</p>
+      <div id="minGroups"></div>
+    </div>
+  </section>
+
+  <section class="block" id="app">
+    <div class="wrap">
+      <h2>Take it with you</h2>
+      <p class="intro">The church app keeps you ready for every programme and helps you stay consistent.</p>
+      <ul class="feat">
+        <li><strong>Countdown and alarms</strong><span>Know exactly when the next programme starts, and get alerted when it does.</span></li>
+        <li><strong>Attendance and consistency</strong><span>Mark your attendance and watch your consistency grow toward the award.</span></li>
+        <li><strong>Bible quiz and leaderboard</strong><span>Test yourself and see where you stand.</span></li>
+        <li><strong>Notice board</strong><span>Announcements and messages from the pastors, in one place.</span></li>
+        <li><strong>Live stream</strong><span>Can’t be there? Watch online and still check in.</span></li>
+        <li><strong>Photos and celebrations</strong><span>Share moments from the programmes and see who we’re celebrating.</span></li>
+      </ul>
+
+      <div class="get">
+        <a class="btn primary" id="apkBtn" href="#" target="_blank" rel="noopener" hidden>Download for Android</a>
+        <a class="btn js-web" href="#" target="_blank" rel="noopener">Open on iPhone or in your browser</a>
+      </div>
+      <p class="note" id="apkSoon" hidden>The Android download link is coming soon.</p>
+
+      <details>
+        <summary>How to install on Android</summary>
+        <ol>
+          <li>Tap “Download for Android” and let the file finish downloading.</li>
+          <li>Open the downloaded file. If Android asks, allow installing from this source.</li>
+          <li>Tap Install, then open the app.</li>
+        </ol>
+        <p>Android may show a warning because the app isn’t on the Play Store yet. That’s expected for our own app.</p>
+      </details>
+      <details>
+        <summary>How to add it to an iPhone</summary>
+        <ol>
+          <li>Open “Open on iPhone or in your browser” in Safari.</li>
+          <li>Tap the Share button.</li>
+          <li>Choose Add to Home Screen, then tap Add.</li>
+        </ol>
+      </details>
+    </div>
+  </section>
+
+  <section class="block" id="follow" hidden>
+    <div class="wrap">
+      <h2>Watch and follow</h2>
+      <p class="intro">Follow us online so you never miss a service, a message or a live stream.</p>
+      <div class="follow" id="socialList"></div>
+    </div>
+  </section>
+
+  <section class="block" id="contact">
+    <div class="wrap">
+      <h2>Questions about PUSH?</h2>
+      <p class="intro">Call or message any of these numbers and someone will help you.</p>
+      <ul class="phones" id="phoneList"></ul>
+      <p class="venue">Venue: Church Auditorium. <a id="mapLink" href="#" target="_blank" rel="noopener" hidden>Open in Google Maps</a></p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Mountain of Victory Gospel Church (National Youth Retreat)</p>
+    <p>Operation PUSH 2026. Pray until something happens.</p>
+  </div>
+</footer>
+
+<noscript><p class="wrap note">Please turn on JavaScript to see the countdown and celebrations.</p></noscript>
+
+<script>
+// ---------- SETTINGS (edit here) ----------
+const CONFIG = {
+  supabaseUrl: 'https://tyfnbookxyhiqjnrmofg.supabase.co',
+  supabaseKey: 'sb_publishable_fEc4bne_5UYvjUluAHECCw_8asyHars',
+  celebrationsTable: 'celebrations',      // the table your Celebrations admin screen writes to
+  registerUrl: 'https://jazzy-lebkuchen-53ff18.netlify.app',           // keep the register page in the same folder
+  whatsappGroup: 'https://chat.whatsapp.com/InQrB0QC87s1IpndnlARFm?s=cl&p=a&mlu=4&ilr=4&iam=2',
+  androidApkUrl: 'https://drive.google.com/file/d/1fSYMLI_JBk6oqjU_a0sG73qUZtvCqSTk/view?usp=drive_link',                      // paste your Google Drive link for the Android app
+  webAppUrl: 'https://operationpush2026.netlify.app',
+  mapUrl: "https://www.google.com/maps/place/7%C2%B019'16.9%22N+3%C2%B058'02.5%22E/@7.3213717,3.96737,15z/data=!4m4!3m3!8m2!3d7.3213717!4d3.96737?force=pwa&source=mlapk&g_ep=Eg1tbF8yMDI2MTAyN18wIOC7DCoASAJQAQ%3D%3D",                             // paste a Google Maps link to the auditorium
+  socials: [                              // paste the links you have, leave the rest empty
+    { name: 'YouTube', url: 'https://www.youtube.com/@temioseseworldwide' },
+    { name: 'Facebook', url: 'https://www.facebook.com/mvgc.temiosese.2025' },
+    { name: 'Email', url: 'mailto:temiosesemvgc@gmail.com' },
+  ],
+  phones: ['+2347053716567', '+2349058531443', '+2348169617998'],
+  registrationsTable: 'guest_registeration',  // spelled exactly as in Supabase
+  eventsTable: '',                            // put the name of your events table here; leave empty to hide that number
+};
+// ------------------------------------------
+
+const $ = (id) => document.getElementById(id);
+const isUrl = (u) => /^https:\/\//.test(u || '');
+const isLink = (u) => /^(https:\/\/|mailto:)/.test(u || '');
+function el(tag, cls, text) {
+  const n = document.createElement(tag);
+  if (cls) n.className = cls;
+  if (text != null) n.textContent = text;
+  return n;
+}
+
+// ----- Links -----
+document.querySelectorAll('.js-register').forEach((a) => (a.href = CONFIG.registerUrl));
+document.querySelectorAll('.js-wa').forEach((a) => (a.href = CONFIG.whatsappGroup));
+document.querySelectorAll('.js-web').forEach((a) => (a.href = CONFIG.webAppUrl));
+if (isUrl(CONFIG.androidApkUrl)) { $('apkBtn').href = CONFIG.androidApkUrl; $('apkBtn').hidden = false; }
+else { $('apkSoon').hidden = false; }
+if (isUrl(CONFIG.mapUrl)) { $('mapLink').href = CONFIG.mapUrl; $('mapLink').hidden = false; }
+
+const socials = CONFIG.socials.filter((s) => isLink(s.url));
+if (socials.length) {
+  $('follow').hidden = false;
+  socials.forEach((s) => {
+    const a = el('a', 'btn small', s.name);
+    a.href = s.url;
+    if (isUrl(s.url)) { a.target = '_blank'; a.rel = 'noopener'; }
+    $('socialList').appendChild(a);
+  });
+}
+
+CONFIG.phones.forEach((p) => {
+  const li = el('li');
+  li.appendChild(el('span', 'num', p.replace(/^\+234(\d{3})(\d{3})(\d{4})$/, '+234 $1 $2 $3')));
+  const call = el('a', 'btn small', 'Call'); call.href = 'tel:' + p;
+  const wa = el('a', 'btn small', 'WhatsApp'); wa.href = 'https://wa.me/' + p.replace('+', ''); wa.target = '_blank'; wa.rel = 'noopener';
+  li.append(call, wa);
+  $('phoneList').appendChild(li);
+});
+
+// ----- Countdown to Dec 26 (Lagos time) -----
+(function () {
+  const start = new Date('2026-12-26T00:00:00+01:00').getTime();
+  const end = new Date('2026-12-29T00:00:00+01:00').getTime();
+  const pad = (n) => String(n).padStart(2, '0');
+  function tick() {
+    const now = Date.now();
+    if (now >= end || now >= start) {
+      $('count').hidden = true;
+      $('countNote').hidden = false;
+      $('countNote').textContent = now >= end
+        ? 'Thank you for being part of Operation PUSH 2026.'
+        : 'It’s happening now. Join us in the auditorium.';
+      return;
+    }
+    let s = Math.floor((start - now) / 1000);
+    const d = Math.floor(s / 86400); s %= 86400;
+    const h = Math.floor(s / 3600); s %= 3600;
+    const m = Math.floor(s / 60); s %= 60;
+    $('cd-d').textContent = d;
+    $('cd-h').textContent = pad(h);
+    $('cd-m').textContent = pad(m);
+    $('cd-s').textContent = pad(s);
+  }
+  tick();
+  setInterval(tick, 1000);
+})();
+
+// ----- Celebrations (read live from Supabase) -----
+const REST = `${CONFIG.supabaseUrl}/rest/v1`;
+const AUTH = { apikey: CONFIG.supabaseKey, Authorization: 'Bearer ' + CONFIG.supabaseKey };
+
+const pick = (row, keys) => {
+  for (const k of keys) {
+    const v = row[k];
+    if (v !== undefined && v !== null && String(v).trim() !== '') return v;
+  }
+  return '';
+};
+const isHidden = (r) =>
+  r.is_published === false || r.published === false || r.is_active === false ||
+  r.active === false || r.hidden === true || r.is_hidden === true;
+
+function normalize(r) {
+  const photo = String(pick(r, ['photo_url', 'image_url', 'photo', 'image', 'picture_url', 'media_url']));
+  const dateRaw = pick(r, ['celebration_date', 'occasion_date', 'event_date', 'date']);
+  return {
+    id: String(pick(r, ['id', 'uuid'])),
+    title: String(pick(r, ['title', 'headline', 'name', 'heading'])),
+    message: String(pick(r, ['message', 'body', 'description', 'details', 'note', 'text'])),
+    tag: String(pick(r, ['occasion', 'type', 'kind', 'category'])),
+    photo: isUrl(photo) ? photo : '',
+    dateRaw,
+    ts: Date.parse(pick(r, ['created_at', 'updated_at']) || dateRaw) || 0,
+  };
+}
+function emojiFor(c) {
+  const t = (c.tag + ' ' + c.title).toLowerCase();
+  if (/birth/.test(t)) return '🎂';
+  if (/wedding|anniv/.test(t)) return '💍';
+  if (/win|contest|quiz|champ/.test(t)) return '🏆';
+  return '🎉';
+}
+// Day and month only, so a birthday never shows someone's age.
+function fmtDate(raw) {
+  const t = Date.parse(raw);
+  return t ? new Date(t).toLocaleDateString('en-GB', { day: 'numeric', month: 'long' }) : '';
+}
+
+// ----- Wishes: anyone can leave one under a celebration -----
+const WISH_GAP_MS = 20000; // one wish per device every 20 seconds
+const NO_LINKS = /(https?:\/\/|www\.)/i;
+function store(fn) { try { return fn(); } catch (_) { return null; } }
+function wishLabel(n) { return n ? 'Read and leave wishes (' + n + ')' : 'Leave a wish'; }
+
+function wishItem(w) {
+  const li = el('li', 'wish');
+  li.appendChild(el('strong', null, w.author_name || w.name || 'Someone'));
+  li.appendChild(el('p', null, w.message || w.wish || w.body || ''));
+  return li;
+}
+
+function wishesBlock(c, wishes) {
+  let count = wishes.length;
+  const box = el('details', 'wishes');
+  const sum = el('summary', null, wishLabel(count));
+  const list = el('ul', 'wish-list');
+  wishes.forEach((w) => list.appendChild(wishItem(w)));
+
+  const form = el('form', 'wish-form');
+  form.noValidate = true;
+
+  const hp = document.createElement('input'); // bots fill this in, people never see it
+  hp.type = 'text'; hp.className = 'wish-hp'; hp.tabIndex = -1; hp.autocomplete = 'off';
+  hp.setAttribute('aria-hidden', 'true');
+
+  const name = document.createElement('input');
+  name.type = 'text'; name.maxLength = 60; name.placeholder = 'Your name'; name.autocomplete = 'name';
+  name.setAttribute('aria-label', 'Your name');
+  name.value = store(() => localStorage.getItem('wishName')) || '';
+
+  const msg = document.createElement('textarea');
+  msg.rows = 3; msg.maxLength = 280; msg.placeholder = 'Write your wish';
+  msg.setAttribute('aria-label', 'Your wish');
+
+  const btn = el('button', 'btn small primary', 'Send wish');
+  btn.type = 'submit';
+  const note = el('p', 'wish-note');
+  note.setAttribute('aria-live', 'polite');
+  const say = (text, bad) => { note.textContent = text; note.classList.toggle('bad', !!bad); };
+
+  form.append(hp, name, msg, btn, note);
+  box.append(sum, list, form);
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    say('');
+    if (hp.value) return;
+    const nm = name.value.trim();
+    const tx = msg.value.trim();
+    if (!nm) { say('Please add your name.', true); name.focus(); return; }
+    if (tx.length < 2) { say('Please write your wish.', true); msg.focus(); return; }
+    if (NO_LINKS.test(nm) || NO_LINKS.test(tx)) { say('Please leave your wish without links.', true); return; }
+    const last = Number(store(() => localStorage.getItem('wishAt')) || 0);
+    if (Date.now() - last < WISH_GAP_MS) { say('Please wait a few seconds before sending another wish.', true); return; }
+
+    btn.disabled = true;
+    btn.textContent = 'Sending...';
+    try {
+      const res = await fetch(`${REST}/celebration_wishes`, {
+        method: 'POST',
+        headers: { ...AUTH, 'Content-Type': 'application/json', Prefer: 'return=minimal' },
+        body: JSON.stringify({ celebration_id: c.id, author_name: nm, message: tx }),
+      });
+      if (!res.ok) { console.error('Wish failed', res.status, await res.text()); throw new Error(String(res.status)); }
+      store(() => { localStorage.setItem('wishAt', String(Date.now())); localStorage.setItem('wishName', nm); });
+      count += 1;
+      sum.textContent = wishLabel(count);
+      list.prepend(wishItem({ author_name: nm, message: tx }));
+      msg.value = '';
+      say('Thank you! Your wish has been sent.', false);
+    } catch (_) {
+      say('We couldn’t send your wish. Check your connection and try again.', true);
+    } finally {
+      btn.disabled = false;
+      btn.textContent = 'Send wish';
+    }
+  });
+  return box;
+}
+
+// ----- Ministers (read live from Supabase, shown as sliders) -----
+const MIN_GROUPS = [
+  { key: 'guest', title: 'Special Guests', fallbackTag: 'Special Guest' },
+  { key: 'home',  title: 'Home Ministers and Hosts', fallbackTag: 'Home Minister' },
+];
+const TITLE_WORDS = /^(pastor|apostle|apst\.?|chap\.?|dcn\.?|deacon|mrs\.?|mr\.?|dr\.?|rev\.?|prof\.?|elder|evang\.?|bishop|prophet|prophetess|and|&)$/i;
+function initialsOf(name) {
+  const words = name.split(/\s+/).filter((w) => w && !TITLE_WORDS.test(w));
+  return (words.length ? words : name.split(/\s+/)).slice(0, 2).map((w) => w[0]).join('').toUpperCase();
+}
+
+function ministerCard(m, fallbackTag) {
+  const card = el('article', 'min-card');
+  const photo = el('div', 'min-photo');
+  const badge = () => { photo.textContent = ''; photo.appendChild(el('span', 'min-badge', initialsOf(m.full_name))); };
+  if (isUrl(m.photo_url)) {
+    const img = document.createElement('img');
+    img.src = m.photo_url; img.alt = m.full_name; img.loading = 'lazy';
+    img.onerror = badge;
+    photo.appendChild(img);
+  } else { badge(); }
+  const body = el('div', 'min-body');
+  body.appendChild(el('p', 'min-tag', m.role_label || fallbackTag));
+  body.appendChild(el('h4', null, m.full_name));
+  if (m.ministry) body.appendChild(el('p', 'min-sub', m.ministry));
+  if (m.city) body.appendChild(el('p', 'min-sub', m.city));
+  if (m.topic) {
+    const t = el('p', 'min-topic', m.topic);
+    if (m.bible_reference) t.appendChild(el('span', null, m.bible_reference));
+    body.appendChild(t);
+  }
+  card.append(photo, body);
+  return card;
+}
+
+function ministerSlider(group, items) {
+  const wrap = el('div', 'min-group');
+  const head = el('div', 'min-head');
+  head.appendChild(el('h3', null, group.title));
+  const nav = el('div', 'min-nav');
+  const prev = el('button', null, '‹'); prev.type = 'button'; prev.setAttribute('aria-label', 'Previous');
+  const next = el('button', null, '›'); next.type = 'button'; next.setAttribute('aria-label', 'Next');
+  nav.append(prev, next);
+  head.appendChild(nav);
+
+  const track = el('div', 'min-track');
+  track.tabIndex = 0;
+  track.setAttribute('role', 'region');
+  track.setAttribute('aria-label', group.title);
+  items.forEach((m) => track.appendChild(ministerCard(m, group.fallbackTag)));
+  wrap.append(head, track);
+
+  const step = () => (track.firstElementChild ? track.firstElementChild.offsetWidth + 16 : 280);
+  const atEnd = () => track.scrollLeft + track.clientWidth >= track.scrollWidth - 4;
+  const move = (dir) => {
+    if (dir > 0 && atEnd()) track.scrollTo({ left: 0, behavior: 'smooth' });
+    else track.scrollBy({ left: dir * step(), behavior: 'smooth' });
+  };
+  prev.addEventListener('click', () => move(-1));
+  next.addEventListener('click', () => move(1));
+
+  // Arrows only when there is more than one screen of cards.
+  const fit = () => { nav.hidden = track.scrollWidth <= track.clientWidth + 4; };
+  window.addEventListener('resize', fit);
+  setTimeout(fit, 0);
+
+  // Gentle auto-slide; stops when someone touches, hovers or focuses it, or prefers reduced motion.
+  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    let paused = false;
+    ['pointerenter', 'focusin', 'touchstart'].forEach((ev) => wrap.addEventListener(ev, () => (paused = true), { passive: true }));
+    ['pointerleave', 'focusout'].forEach((ev) => wrap.addEventListener(ev, () => (paused = false)));
+    setInterval(() => { if (!paused && !document.hidden && !nav.hidden) move(1); }, 4500);
+  }
+  return wrap;
+}
+
+async function loadMinisters() {
+  try {
+    const res = await fetch(`${REST}/ministers?select=*&is_published=eq.true&order=sort_order.asc,created_at.asc`, { headers: AUTH });
+    if (!res.ok) throw new Error(String(res.status));
+    const rows = (await res.json()).filter((m) => m.full_name);
+    const box = $('minGroups');
+    MIN_GROUPS.forEach((g) => {
+      const items = rows.filter((m) => m.group_type === g.key);
+      if (items.length) box.appendChild(ministerSlider(g, items));
+    });
+    if (box.children.length) $('ministers').hidden = false;   // no ministers yet: the section stays hidden
+  } catch (e) { console.error('Ministers unavailable', e); }
+}
+loadMinisters();
+
+// ----- Live numbers (counts only, no rows are downloaded) -----
+async function countRows(table) {
+  const res = await fetch(`${REST}/${table}?select=*`, {
+    method: 'HEAD',
+    headers: { ...AUTH, Prefer: 'count=exact' },
+  });
+  if (!res.ok) throw new Error(table + ' ' + res.status);
+  const total = parseInt((res.headers.get('content-range') || '').split('/')[1], 10);
+  if (Number.isNaN(total)) throw new Error('No count for ' + table);
+  return total;
+}
+async function loadStats() {
+  const jobs = [
+    [CONFIG.registrationsTable, 'stReg', 'stRegWrap'],
+    [CONFIG.eventsTable, 'stEvt', 'stEvtWrap'],
+  ];
+  await Promise.all(jobs.map(async ([table, numId, wrapId]) => {
+    if (!table) return;                       // not set up: that number stays hidden
+    try {
+      $(numId).textContent = (await countRows(table)).toLocaleString('en-NG');
+      $(wrapId).hidden = false;
+      $('stats').hidden = false;
+    } catch (e) { console.error('Stat unavailable', e); }  // fail quietly: hide, never show a wrong number
+  }));
+}
+loadStats();
+
+// ----- Read more on long celebration messages -----
+const moreChecks = [];
+const runMoreChecks = () => moreChecks.forEach((fn) => fn());
+window.addEventListener('resize', runMoreChecks);
+window.addEventListener('load', runMoreChecks);
+
+function celebrationCard(c, feature, wishes) {
+  const card = el('article', 'cel' + (feature ? ' feature' : ''));
+  const media = el('div', 'cel-media');
+  if (c.photo) {
+    const img = document.createElement('img');
+    img.src = c.photo; img.alt = ''; img.loading = 'lazy';
+    img.onerror = () => { media.textContent = emojiFor(c); };
+    media.appendChild(img);
+  } else {
+    media.textContent = emojiFor(c);
+  }
+  const body = el('div', 'cel-body');
+  if (c.tag) body.appendChild(el('p', 'cel-tag', c.tag));
+  body.appendChild(el('h3', null, c.title || 'A moment to celebrate'));
+  if (c.message) {
+    const msgEl = el('p', 'cel-msg', c.message);
+    body.appendChild(msgEl);
+    const more = el('button', 'more-btn', 'Read more...');
+    more.type = 'button';
+    more.hidden = true;
+    more.setAttribute('aria-expanded', 'false');
+    more.addEventListener('click', () => {
+      const open = msgEl.classList.toggle('open');
+      more.textContent = open ? 'Show less' : 'Read more...';
+      more.setAttribute('aria-expanded', String(open));
+    });
+    body.appendChild(more);
+    moreChecks.push(() => {
+      more.hidden = !msgEl.classList.contains('open') && !(msgEl.scrollHeight > msgEl.clientHeight + 1);
+    });
+  }
+  const d = fmtDate(c.dateRaw);
+  if (d) body.appendChild(el('p', 'cel-date', d));
+  if (wishes && c.id) body.appendChild(wishesBlock(c, wishes.slice()));
+  card.append(media, body);
+  return card;
+}
+function showNote(msg) {
+  const box = $('cels');
+  box.textContent = '';
+  box.appendChild(el('p', 'note', msg));
+}
+
+// Returns { celebrationId: [wish, wish, ...] } with the newest first.
+async function loadWishes(ids) {
+  const by = {};
+  if (!ids.length) return by;
+  const url = `${REST}/celebration_wishes?select=*&celebration_id=in.(${ids.join(',')})&limit=300`;
+  const res = await fetch(url, { headers: AUTH });
+  if (!res.ok) { console.error('Wishes request failed', res.status, await res.text()); throw new Error(String(res.status)); }
+  (await res.json())
+    .filter((w) => w.is_visible !== false && w.is_approved !== false && w.approved !== false &&
+                   w.hidden !== true && w.is_hidden !== true)
+    .sort((a, b) => (Date.parse(b.created_at) || 0) - (Date.parse(a.created_at) || 0))
+    .forEach((w) => {
+      const k = String(w.celebration_id);
+      if (!by[k]) by[k] = [];
+      by[k].push(w);
+    });
+  return by;
+}
+
+async function loadCelebrations() {
+  const base = `${REST}/${CONFIG.celebrationsTable}?select=*&limit=40`;
+  try {
+    // Newest first if the table has created_at; otherwise fall back to unordered.
+    let res = await fetch(base + '&order=created_at.desc', { headers: AUTH });
+    if (res.status === 400) res = await fetch(base, { headers: AUTH });
+    if (!res.ok) {
+      console.error('Celebrations request failed', res.status, await res.text());
+      throw new Error(String(res.status));
+    }
+    const rows = await res.json();
+    const items = rows.filter((r) => !isHidden(r)).map(normalize)
+      .filter((c) => c.title || c.message)
+      .sort((a, b) => b.ts - a.ts)
+      .slice(0, 7);
+    if (!items.length) return showNote('Nothing to celebrate just yet. Check back soon.');
+
+    // Wishes are optional: if that table isn't set up yet, the cards still show.
+    let wishesBy = null;
+    try { wishesBy = await loadWishes(items.map((c) => c.id).filter(Boolean)); }
+    catch (e) { console.error('Wishes unavailable', e); }
+
+    const box = $('cels');
+    box.textContent = '';
+    items.forEach((c, i) =>
+      box.appendChild(celebrationCard(c, i === 0, wishesBy ? (wishesBy[c.id] || []) : null)));
+    runMoreChecks();
+  } catch (e) {
+    showNote('We couldn’t load the celebrations right now. Please refresh in a moment.');
+  }
+}
+loadCelebrations();
+</script>
+</body>
+</html>

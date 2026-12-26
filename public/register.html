@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#F6F1E8">
+<title>New Wine: Register</title>
+
+<!-- What people see when the link is shared on WhatsApp -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="New Wine: register now">
+<meta property="og:description" content="Youth Congress 2026. 72 hours with God, December 26 to 28, at the Church Auditorium.">
+<!-- The New Wine flyer, hosted next to your landing page -->
+<meta property="og:image" content="https://mvgctemiosese.netlify.app/new-wine-flyer.jpg">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300..600&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="/assets/css/register.css">
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <h1>New<br>Wine</h1>
+    <p class="dates"><strong>26th to 28th December 2026</strong><span>Church Auditorium</span><small>Theme text: Mark 14:25</small></p>
+    <p class="sub">Youth Congress 2026. 72 hours with God, Operation PUSH.</p>
+    <p class="count" id="countdown" aria-live="polite"></p>
+    <p class="closes" id="closes"></p>
+  </div>
+</header>
+
+<main class="wrap">
+  <div id="formView">
+    <form id="regForm" novalidate>
+      <div class="hp" aria-hidden="true">
+        <label>Leave this empty <input type="text" id="website" tabindex="-1" autocomplete="off"></label>
+      </div>
+
+      <fieldset>
+        <legend>Your details</legend>
+
+        <label class="field" for="fullName">Full name</label>
+        <input type="text" id="fullName" autocomplete="name" aria-describedby="err-fullName">
+        <p class="field-error" id="err-fullName" role="alert"></p>
+
+        <label class="field" for="phone">Phone number
+          <span class="hint">Use your WhatsApp number if you can.</span></label>
+        <input type="tel" id="phone" autocomplete="tel" inputmode="tel" placeholder="0803 123 4567" aria-describedby="err-phone">
+        <p class="field-error" id="err-phone" role="alert"></p>
+
+        <label class="field" for="email">Email <span class="hint">(optional)</span></label>
+        <input type="email" id="email" autocomplete="email">
+
+        <label class="field" for="ageGroup">Age group</label>
+        <select id="ageGroup">
+          <option value="">Prefer not to say</option>
+          <option value="under_18">Under 18</option>
+          <option value="18_25">18 to 25</option>
+          <option value="26_35">26 to 35</option>
+          <option value="36_plus">36 and above</option>
+        </select>
+
+        <label class="field" for="howHeard">How did you hear about this? <span class="hint">(optional)</span></label>
+        <input type="text" id="howHeard" placeholder="A friend, WhatsApp, church, flier...">
+      </fieldset>
+
+      <fieldset>
+        <legend>What are you coming for?</legend>
+
+        <label class="pick">
+          <input type="checkbox" id="evConvention">
+          <span class="tick"></span>
+          <span><strong>New Wine Youth Congress</strong>
+            <span class="hint">72 hours, December 26 to 28</span></span>
+        </label>
+        <div class="sub" id="daysBox">
+          <span class="hint">Which days will you be there?</span>
+          <div class="chips">
+            <label class="chip"><input type="checkbox" name="day" value="26" checked>Dec 26</label>
+            <label class="chip"><input type="checkbox" name="day" value="27" checked>Dec 27</label>
+            <label class="chip"><input type="checkbox" name="day" value="28" checked>Dec 28</label>
+          </div>
+          <p class="field-error" id="err-days" role="alert"></p>
+        </div>
+
+        <label class="pick">
+          <input type="checkbox" id="evPicnic">
+          <span class="tick"></span>
+          <span><strong>Picnic</strong>
+            <span class="hint">Date to be announced</span></span>
+        </label>
+        <p class="field-error" id="err-events" role="alert"></p>
+      </fieldset>
+
+      <fieldset>
+        <legend>Getting there and food</legend>
+
+        <label class="pick slim">
+          <input type="checkbox" id="needsTransport">
+          <span class="tick"></span>
+          <span>I need help with transport</span>
+        </label>
+        <div class="sub" id="transportBox">
+          <label class="field" for="transportFrom">Where should we pick you up?</label>
+          <input type="text" id="transportFrom" placeholder="Area or bus stop">
+        </div>
+
+        <label class="field" for="dietary">Any food allergy or dietary need? <span class="hint">(optional)</span></label>
+        <input type="text" id="dietary" placeholder="Leave empty if none">
+      </fieldset>
+
+      <fieldset>
+        <legend>Want to serve on a team? <span class="hint" style="font-weight:400;font-size:.95rem">(optional)</span></legend>
+        <label class="pick slim"><input type="checkbox" name="dept" value="kitchen"><span class="tick"></span><span>Kitchen team</span></label>
+        <label class="pick slim"><input type="checkbox" name="dept" value="logistics"><span class="tick"></span><span>Logistics team</span></label>
+        <label class="pick slim"><input type="checkbox" name="dept" value="other"><span class="tick"></span><span>Wherever I’m needed</span></label>
+      </fieldset>
+
+      <button class="btn primary" type="submit" id="submitBtn">Register for New Wine</button>
+      <p class="hint privacy">Only the organising team sees your details.</p>
+      <p class="error" id="error" role="alert"></p>
+    </form>
+  </div>
+
+  <section id="doneView" class="done" hidden>
+    <h2>You’re registered.</h2>
+    <p class="lead" id="doneText"></p>
+    <a class="btn primary" id="joinBtn" target="_blank" rel="noopener">Join the WhatsApp community</a>
+    <a class="btn" id="appBtn" target="_blank" rel="noopener" hidden>Get the app</a>
+    <button class="btn" type="button" id="calBtn">Add Dec 26 to 28 to my calendar</button>
+    <a class="btn" id="shareBtn" target="_blank" rel="noopener">Invite a friend on WhatsApp</a>
+    <p class="hint privacy">The schedule and updates will be shared in the community.</p>
+  </section>
+</main>
+
+<script src="/assets/js/config.js"></script>
+<script src="/assets/js/register.js"></script></body>
+</html>
