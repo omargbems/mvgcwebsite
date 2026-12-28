@@ -49,8 +49,8 @@ CONFIG.phones.forEach((p) => {
 
 // ----- Countdown to Dec 26 (Lagos time) -----
 (function () {
-  const start = new Date('2026-12-26T00:00:00+01:00').getTime();
-  const end = new Date('2026-12-29T00:00:00+01:00').getTime();
+  const start = new Date(CONFIG.eventStart).getTime();
+  const end = new Date(CONFIG.eventEnd).getTime();
   const pad = (n) => String(n).padStart(2, '0');
   function tick() {
     const now = Date.now();
@@ -379,6 +379,9 @@ async function loadMinisters() {
   } catch (e) { console.error('Ministers unavailable', e); }
 }
 loadMinisters();
+
+// Phone menu: close it after a link is tapped.
+document.querySelectorAll('#jump a').forEach((a) => a.addEventListener('click', () => { $('jump').open = false; }));
 
 // Show "Read more" only on notes that are really cut off at 5 lines.
 function markClamped() {
@@ -974,8 +977,8 @@ $('jrForm').addEventListener('submit', async (e) => {
 });
 
 // ----- D-day mode: 26 to 28 December 2026, Lagos time. Add ?preview=dday to the address to preview it. -----
-const EV_START = Date.parse('2026-12-26T00:00:00+01:00');
-const EV_END = Date.parse('2026-12-29T00:00:00+01:00');
+const EV_START = Date.parse(CONFIG.eventStart);
+const EV_END = Date.parse(CONFIG.eventEnd);
 const PREVIEW = /[?&]preview=dday\b/.test(location.search);
 const ddayOn = () => PREVIEW || (Date.now() >= EV_START && Date.now() < EV_END);
 const ddayNo = () => (Date.now() < EV_START ? 1 : Math.min(3, Math.floor((Date.now() - EV_START) / DAY) + 1));
@@ -998,6 +1001,7 @@ function renderDday() {
   const on = ddayOn();
   $('dday').hidden = !on;
   $('navDday').hidden = !on;
+  $('navDday2').hidden = !on;
   $('journey').hidden = on;        // people are here now, so the "make the journey" pages step aside
   $('travelplan').hidden = on;
   if (!on) return;

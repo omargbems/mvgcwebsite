@@ -11,8 +11,8 @@ const referredBy = (new URLSearchParams(location.search).get('ref') || '').slice
 
 // ----- Countdown (event starts Dec 26, Lagos time) -----
 (function () {
-  const start = new Date('2026-12-26T00:00:00+01:00');
-  const end = new Date('2026-12-29T00:00:00+01:00');
+  const start = new Date(CONFIG.eventStart);
+  const end = new Date(CONFIG.eventEnd);
   const now = new Date();
   const el = $('countdown');
   if (now >= end) { el.textContent = 'Thank you for being part of New Wine 2026.'; }

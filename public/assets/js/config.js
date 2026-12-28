@@ -1,6 +1,9 @@
 // Site settings shared by every page. Only public values belong here:
 // never put a Supabase service_role or sb_secret_ key in this folder.
 const CONFIG = {
+  // The event, in Lagos time (+01:00). Every page reads these two lines.
+  eventStart: '2026-12-26T00:00:00+01:00',
+  eventEnd: '2026-12-29T00:00:00+01:00',   // the morning after the last day
   supabaseUrl: 'https://tyfnbookxyhiqjnrmofg.supabase.co',
   supabaseKey: 'sb_publishable_fEc4bne_5UYvjUluAHECCw_8asyHars',
   celebrationsTable: 'celebrations',      // the table your Celebrations admin screen writes to
@@ -25,5 +28,5 @@ const CONFIG = {
   countMembers: false,                    // true = also add app members (needs the public_member_count SQL)
   // Registration page
   appUrl: 'https://mvgctemiosese.netlify.app',   // "Get the app" button; '' hides it
-  registrationClosesText: '',   // '' hides the line
+  registrationClosesText: '',   // e.g. 'Registration closes December 18.' ; '' hides the line
 };
