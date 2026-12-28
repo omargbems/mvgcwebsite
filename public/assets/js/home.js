@@ -1,4 +1,3 @@
-
 const $ = (id) => document.getElementById(id);
 const isUrl = (u) => /^https:\/\//.test(u || '');
 const isLink = (u) => /^(https:\/\/|mailto:)/.test(u || '');
@@ -289,6 +288,97 @@ async function loadCelebrations() {
   }
 }
 loadCelebrations();
+
+// ----- Ministers (read live from Supabase, shown as sliders) -----
+const MIN_GROUPS = [
+  { key: 'guest', title: 'Special Guests', fallbackTag: 'Special Guest' },
+  { key: 'home',  title: 'Home Ministers and Hosts', fallbackTag: 'Home Minister' },
+];
+const TITLE_WORDS = /^(pastor|apostle|apst\.?|chap\.?|dcn\.?|deacon|mrs\.?|mr\.?|dr\.?|rev\.?|prof\.?|elder|evang\.?|bishop|prophet|prophetess|and|&)$/i;
+function initialsOf(name) {
+  const words = name.split(/\s+/).filter((w) => w && !TITLE_WORDS.test(w));
+  return (words.length ? words : name.split(/\s+/)).slice(0, 2).map((w) => w[0]).join('').toUpperCase();
+}
+
+function ministerCard(m, fallbackTag) {
+  const card = el('article', 'min-card');
+  const photo = el('div', 'min-photo');
+  const badge = () => { photo.textContent = ''; photo.appendChild(el('span', 'min-badge', initialsOf(m.full_name))); };
+  if (isUrl(m.photo_url)) {
+    const img = document.createElement('img');
+    img.src = m.photo_url; img.alt = m.full_name; img.loading = 'lazy';
+    img.onerror = badge;
+    photo.appendChild(img);
+  } else { badge(); }
+  const body = el('div', 'min-body');
+  body.appendChild(el('p', 'min-tag', m.role_label || fallbackTag));
+  body.appendChild(el('h4', null, m.full_name));
+  if (m.ministry) body.appendChild(el('p', 'min-sub', m.ministry));
+  if (m.city) body.appendChild(el('p', 'min-sub', m.city));
+  if (m.topic) {
+    const t = el('p', 'min-topic', m.topic);
+    if (m.bible_reference) t.appendChild(el('span', null, m.bible_reference));
+    body.appendChild(t);
+  }
+  card.append(photo, body);
+  return card;
+}
+
+function ministerSlider(group, items) {
+  const wrap = el('div', 'min-group');
+  const head = el('div', 'min-head');
+  head.appendChild(el('h3', null, group.title));
+  const nav = el('div', 'min-nav');
+  const prev = el('button', null, '‹'); prev.type = 'button'; prev.setAttribute('aria-label', 'Previous');
+  const next = el('button', null, '›'); next.type = 'button'; next.setAttribute('aria-label', 'Next');
+  nav.append(prev, next);
+  head.appendChild(nav);
+
+  const track = el('div', 'min-track');
+  track.tabIndex = 0;
+  track.setAttribute('role', 'region');
+  track.setAttribute('aria-label', group.title);
+  items.forEach((m) => track.appendChild(ministerCard(m, group.fallbackTag)));
+  wrap.append(head, track);
+
+  const step = () => (track.firstElementChild ? track.firstElementChild.offsetWidth + 16 : 280);
+  const atEnd = () => track.scrollLeft + track.clientWidth >= track.scrollWidth - 4;
+  const move = (dir) => {
+    if (dir > 0 && atEnd()) track.scrollTo({ left: 0, behavior: 'smooth' });
+    else track.scrollBy({ left: dir * step(), behavior: 'smooth' });
+  };
+  prev.addEventListener('click', () => move(-1));
+  next.addEventListener('click', () => move(1));
+
+  // Arrows only when there is more than one screen of cards.
+  const fit = () => { nav.hidden = track.scrollWidth <= track.clientWidth + 4; };
+  window.addEventListener('resize', fit);
+  setTimeout(fit, 0);
+
+  // Gentle auto-slide; stops when someone touches, hovers or focuses it, or prefers reduced motion.
+  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    let paused = false;
+    ['pointerenter', 'focusin', 'touchstart'].forEach((ev) => wrap.addEventListener(ev, () => (paused = true), { passive: true }));
+    ['pointerleave', 'focusout'].forEach((ev) => wrap.addEventListener(ev, () => (paused = false)));
+    setInterval(() => { if (!paused && !document.hidden && !nav.hidden) move(1); }, 4500);
+  }
+  return wrap;
+}
+
+async function loadMinisters() {
+  try {
+    const res = await fetch(`${REST}/ministers?select=*&is_published=eq.true&order=sort_order.asc,created_at.asc`, { headers: AUTH });
+    if (!res.ok) throw new Error(String(res.status));
+    const rows = (await res.json()).filter((m) => m.full_name);
+    const box = $('minGroups');
+    MIN_GROUPS.forEach((g) => {
+      const items = rows.filter((m) => m.group_type === g.key);
+      if (items.length) box.appendChild(ministerSlider(g, items));
+    });
+    if (box.children.length) $('ministers').hidden = false;   // no ministers yet: the section stays hidden
+  } catch (e) { console.error('Ministers unavailable', e); }
+}
+loadMinisters();
 
 // Show "Read more" only on notes that are really cut off at 5 lines.
 function markClamped() {

@@ -1,4 +1,4 @@
-  :root {
+:root {
     --ivory: #F6F1E8;     /* the flyer's paper */
     --paper: #FFFCF7;     /* cards */
     --sand: #EBE2D3;      /* the celebrations band */
@@ -321,5 +321,40 @@
   .dd-ways h4 { margin: 0 0 6px; font-weight: 600; font-size: 1.1rem; }
   .dd-ways p { margin: 0; color: #EADFD2; }
   .dd-note { margin: 28px 0 0; color: #EADFD2; }
+
+  /* ---------- The New Wine declaration ---------- */
+  .declare { text-align: center; }
+  .declare .wrap { max-width: 640px; }
+  .dc-title { margin: 0; font-weight: 300; text-transform: uppercase; letter-spacing: .08em; font-size: clamp(1.7rem, 6vw, 2.4rem); color: var(--wine); }
+  .dc-lead, .dc-qual, .dc-contrast { margin: 0; }
+  .dc-lead { margin-top: 26px; font-weight: 300; line-height: 1.35; font-size: clamp(1.35rem, 4.6vw, 2rem); }
+  .dc-lead span, .dc-qual span, .dc-contrast span { display: block; }
+  .dc-qual { margin-top: 28px; line-height: 1.7; color: var(--muted); font-size: clamp(1.05rem, 3.6vw, 1.2rem); letter-spacing: .02em; }
+  .dc-contrast { margin-top: 28px; padding-top: 24px; border-top: 1px solid var(--line); line-height: 1.55; font-weight: 500; font-size: clamp(1.05rem, 3.6vw, 1.2rem); }
+  .dc-contrast span + span { margin-top: 8px; }
+  .dc-sign { margin: 30px 0 0; font-weight: 600; text-transform: uppercase; letter-spacing: .14em; font-size: .95rem; color: var(--wine); }
+
+  /* ---------- Ministers sliders ---------- */
+  .min-group { margin-top: 38px; }
+  .min-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .min-head h3 { margin: 0; font-weight: 600; font-size: 1.35rem; color: var(--wine); }
+  .min-nav { display: flex; gap: 8px; }
+  .min-nav button { width: 44px; height: 44px; border-radius: 50%; font-size: 1.3rem; line-height: 1; cursor: pointer;
+                    color: var(--ink); background: transparent; border: 1.5px solid var(--ink); }
+  .min-nav button:hover { border-color: var(--wine); color: var(--wine); }
+  .min-track { display: flex; gap: 16px; margin-top: 18px; padding-bottom: 8px; overflow-x: auto;
+               scroll-snap-type: x mandatory; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  .min-track::-webkit-scrollbar { display: none; }
+  .min-card { flex: 0 0 min(260px, 74vw); scroll-snap-align: start; background: var(--paper);
+              border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+  .min-photo { aspect-ratio: 4 / 5; display: grid; place-items: center; background: var(--sand); overflow: hidden; }
+  .min-photo img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
+  .min-badge { font-weight: 300; font-size: 3.6rem; color: var(--wine); letter-spacing: .02em; }
+  .min-body { padding: 14px 16px 18px; }
+  .min-tag { margin: 0 0 4px; color: var(--wine); font-weight: 600; font-size: .85rem; letter-spacing: .06em; text-transform: uppercase; }
+  .min-body h4 { margin: 0; font-weight: 600; font-size: 1.15rem; line-height: 1.25; }
+  .min-sub { margin: 4px 0 0; color: var(--muted); font-size: .95rem; }
+  .min-topic { margin: 10px 0 0; padding-top: 10px; border-top: 1px solid var(--line); font-size: .92rem; }
+  .min-topic span { display: block; color: var(--muted); }
 
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
