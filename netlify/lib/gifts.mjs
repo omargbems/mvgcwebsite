@@ -1,4 +1,4 @@
-const env = (name) => {
+export const env = (name) => {
   const v = process.env[name];
   if (!v) throw new Error(`Missing environment variable ${name}`);
   return v;
@@ -10,8 +10,11 @@ export async function db(path, options = {}) {
   const key = env('SUPABASE_SECRET_KEY');
   const headers = { apikey: key, 'content-type': 'application/json' };
   if (key.startsWith('eyJ')) headers.authorization = `Bearer ${key}`;
+  if (options.prefer) headers.prefer = options.prefer;
   const res = await fetch(`${env('SUPABASE_URL')}/rest/v1/${path}`, { ...options, headers });
-  if (!res.ok) throw new Error(`Database error ${res.status}: ${await res.text()}`);
+  const text = await res.text();
+  if (!res.ok) throw new Error(`Database error ${res.status}: ${text}`);
+  return text ? JSON.parse(text) : null;
 }
 
 export async function paystack(path, options = {}) {

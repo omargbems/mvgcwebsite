@@ -4,5 +4,8 @@
   "scripts": {
     "check": "node scripts/check.mjs",
     "dev": "npx --yes netlify-cli@17 dev"
+  },
+  "dependencies": {
+    "nodemailer": "^11.4.1"
   }
 }

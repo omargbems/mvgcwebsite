@@ -1,5 +1,6 @@
 import { createHmac, timingSafeEqual } from 'node:crypto';
 import { confirm } from '../lib/gifts.mjs';
+import { notify } from '../lib/email.mjs';
 
 export default async (req) => {
   const raw = await req.text();
@@ -8,7 +9,9 @@ export default async (req) => {
   if (given.length !== expected.length || !timingSafeEqual(given, expected)) return new Response('Bad signature', { status: 401 });
   const event = JSON.parse(raw);
   // An error here returns 500, so Paystack retries.
-  if (event.event === 'charge.success' && event.data.reference.startsWith('mvgc-')) await confirm(event.data.reference);
+  if (event.event === 'charge.success' && event.data.reference.startsWith('mvgc-')) {
+    if (await confirm(event.data.reference)) await notify(event.data.reference);
+  }
   return new Response('ok');
 };
 
