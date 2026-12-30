@@ -1,0 +1,20 @@
+body{margin:0;background:#f5f1e8;color:#1c1716;font:1rem/1.55 system-ui,sans-serif}
+header,main{max-width:46rem;margin:auto;padding:0 1.25rem}
+header{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;padding-block:.75rem}
+nav{display:flex;gap:1rem;align-items:center}
+a{color:#8b0e1f}
+.btn{display:inline-block;background:#8b0e1f;color:#fff;padding:.6rem 1.1rem;border-radius:4px;text-decoration:none;font-weight:600}
+h1{font-size:clamp(2.5rem,10vw,4.5rem);font-weight:400;line-height:1;letter-spacing:-.02em;margin:2rem 0 1rem}
+h2{font-weight:500;border-top:1px solid;padding-top:1rem;margin-top:3rem}
+h3{margin:0;font-size:1.1rem}
+p{margin:.25rem 0 1rem}
+.next{font-size:1.3rem;color:#8b0e1f;font-weight:600}
+dl{display:grid;grid-template-columns:7rem 1fr;gap:.5rem}
+dt{font-weight:600}dd{margin:0}
+ol,ul{list-style:none;padding:0}
+#eventList li{border-left:3px solid #8b0e1f;padding-left:1rem;margin-bottom:.5rem}
+#eventList .over{border-color:#bbb;opacity:.65}
+#ministerList{display:grid;grid-template-columns:repeat(auto-fill,minmax(10rem,1fr));gap:1.25rem}
+#ministerList img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:4px}
+.give{padding-bottom:3rem}
+blockquote{margin:0 0 1rem;border-left:3px solid #8b0e1f;padding-left:1rem}

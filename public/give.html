@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Give | Mountain of Victory Gospel Church</title>
+<link rel="stylesheet" href="/assets/css/give.css">
+</head>
+<body>
+<main>
+  <a href="/">Back to home</a>
+  <h1>Give to the work</h1>
+  <p>Support the growth and development of Mountain of Victory Gospel Church.</p>
+  <p id="status" role="status" aria-live="polite"></p>
+  <form id="give">
+    <label for="fund">Giving for</label>
+    <select id="fund" name="fund">
+      <option value="development">Church development</option>
+      <option value="growth">Evangelism and church growth</option>
+      <option value="tithe">Tithe</option>
+      <option value="offering">Offering</option>
+    </select>
+    <label for="amount">Amount (₦)</label>
+    <input id="amount" name="amount" type="number" inputmode="numeric" min="100" max="5000000" step="1" required>
+    <label for="name">Full name</label>
+    <input id="name" name="name" autocomplete="name" maxlength="120" required>
+    <label for="email">Email, for your receipt</label>
+    <input id="email" name="email" type="email" autocomplete="email" maxlength="160" required>
+    <label for="phone">Phone (optional)</label>
+    <input id="phone" name="phone" type="tel" autocomplete="tel" maxlength="20">
+    <button>Continue to payment</button>
+    <small>You will pay securely on Paystack. This site never sees your card details.</small>
+  </form>
+</main>
+<script src="/assets/js/give.js"></script>
+</body>
+</html>
